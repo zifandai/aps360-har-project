@@ -1,0 +1,31 @@
+{
+  "validation_date": "2026-10-17",
+  "source_file": "/Users/zifandai/Library/CloudStorage/OneDrive-UniversityofToronto/3rd/APS360/project/project_proposal.tex",
+  "source_sha256": "460fbbf824b7c02da9f653c9a6c17285162bd530c1780b0f97c9da3e62a67ebe",
+  "compiler": "Codex built-in LaTeX compiler",
+  "compile_status": "success",
+  "pagination_verification": "Assertions on the LaTeX page counter after clearpage at the end of main text and references both passed.",
+  "main_text_pages": 2,
+  "reference_pages": 1,
+  "total_pages": 3,
+  "official_course_template_applied": false,
+  "pdf_exported": false,
+  "visual_review_completed": false,
+  "colab_anonymous_access": "Verified: project.ipynb opens without sign-in; one empty code cell visible.",
+  "training_executed": false,
+  "diagram_revision": "2026-10-14: final CNN-Transformer pipeline, with sensor availability bits entering the shared CNN tokenizer; short stacks and edge-based positions retained.",
+  "project_revision": "Four principal models: MLP baseline, CNN, CNN-GRU, and compact CNN-Transformer; 12 principal runs across three seeds.",
+  "final_architecture": {
+    "input_channels": 8,
+    "temporal_tokens": 32,
+    "d_model": 64,
+    "transformer_layers": 2,
+    "attention_heads": 4,
+    "feedforward_dim": 128
+  },
+  "public_dataset_url_checked_on": "2026-10-14",
+  "public_dataset_http_status": 200,
+  "new_data_collection_required": false,
+  "colab_access_checked_on": "2026-10-13",
+  "colab_link_display": "Full clickable user-provided URL in Code Access; previously displayed as Colab notebook (shared link)."
+}

@@ -1,0 +1,123 @@
+% APS360 proposal; revised 2026-10-14: compact Transformer, moderate scope.
+% TOPIC CONFIRMED by the student: smartphone activity recognition.
+% SUBMISSION BLOCKER: official course template and its bibliography style are not yet provided.
+% This single-file preview uses standard numeric references; references.bib is
+% supplied separately for migration to the course template's BibTeX style.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\setlist[enumerate]{leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\StudentName}{Zifan Dai}
+% Student-supplied Colab URL; teaching-team access must be checked before submission.
+\newcommand{\CodeLink}{\url{https://colab.research.google.com/drive/18ovu8A84_mvgpCIa70q3txR5KSpV8SJf?usp=sharing}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Robust Smartphone Activity Recognition\\
+with a Compact CNN--Transformer}\par\vspace{5pt}
+\StudentName\quad\textbar{}\quad APS360 Project Proposal\quad\textbar{}\quad October 14, 2026
+\end{center}
+\vspace{-5pt}
+
+\section{Introduction and Goal}
+Smartphone activity recognition supports consent-based fitness feedback, but incomplete sensor input can undermine classification. I will recognize walking, stair ascent, stair descent, sitting, standing, and lying down from public accelerometer and gyroscope windows. I will test whether a compact CNN--Transformer with availability masks and missing-sensor training improves recognition for unseen people over MLP, CNN, and CNN--GRU models. Convolution learns local movement features, recurrence models temporal order, and attention relates different parts of a window. These four comparisons apply ANN, CNN, RNN, and Transformer concepts. My contribution is reproducible data repurposing and a PyTorch implementation trained from scratch; Transformer superiority remains a hypothesis.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+ b/.style={draw,rounded corners=2pt,align=center,font=\small,
+   minimum height=0.85cm,minimum width=2.55cm,inner xsep=5pt,inner ysep=4pt},
+ enc/.style={b,fill=blue!6}, trans/.style={b,fill=green!8},
+ arr/.style={-{Stealth[length=2mm]},semithick}]
+% Short stacks and edge-based positioning prevent wrapping and overlapping boxes.
+\node[b] (input) {\shortstack{Accelerometer + gyro\\\(6\times128\) samples}};
+\node[enc,right=5mm of input] (cnn)
+  {\shortstack{1D CNN\\32 tokens, 64-D}};
+\node[trans,right=5mm of cnn] (transformer)
+  {\shortstack{Position encoding\\Transformer: 2 layers}};
+\node[b,right=5mm of transformer] (output)
+  {\shortstack{Mean pool + MLP\\6 activity classes}};
+\node[b,below=4mm of input,fill=orange!8] (m)
+  {\shortstack{Availability mask\\\([1,1], [1,0], [0,1]\)}};
+\draw[arr] (input)--(cnn); \draw[arr] (cnn)--(transformer);
+\draw[arr] (transformer)--(output);
+\draw[arr,dashed] (m.east) -| (cnn.south);
+\end{tikzpicture}
+\caption{Final model: six sensor channels and two broadcast availability bits enter the CNN. The Transformer models the resulting temporal tokens. Missing streams are zeroed; training includes complete and single-sensor views. Neither sensor available means no prediction.}
+\label{fig:system}
+\end{figure}
+\vspace{-8pt}
+
+\section{Background and Related Work}
+Anguita et al.~\cite{anguita2013} introduced UCI HAR and an engineered-feature SVM, establishing the task. DeepConvLSTM~\cite{ordonez2016} combines convolution and recurrence for wearable recognition, motivating the CNN--GRU comparator. ModDrop~\cite{neverova2016} trains with dropped modalities to tolerate missing signals; I will adapt this principle to inertial streams. EmbraceNet~\cite{choi2019} addresses missing modalities through stochastic fusion, motivating explicit availability information. Vaswani et al.~\cite{vaswani2017} introduced multi-head attention and positional encoding, underpinning my temporal encoder. Ek et al.~\cite{ek2023} propose compact sensor-wise HART models for heterogeneous HAR environments, supporting lightweight attention. I will evaluate a simpler shared CNN tokenizer under a fixed subject-disjoint protocol, without reproducing HART or claiming new attention.
+
+\section{Data Source and Processing}
+UCI HAR~\cite{uci2013,anguita2013} publicly supplies 10,299 labeled 128-sample windows from 30 volunteers aged 19--48, sampled at 50 Hz with 50\% overlap. I will use \texttt{total\_acc\_\{x,y,z\}} and \texttt{body\_gyro\_\{x,y,z\}}, not redundant body-acceleration channels or supplied 561-feature vectors. No new phone recordings, participants, or manual labeling are required.
+\begin{enumerate}
+\item Download the official archive; record SHA-256. Align signals, labels, and subject IDs by row; verify shapes, finite values, label ranges, and duplicate hashes. Initial inspection found no non-finite values or exact duplicate windows; no model has been trained.
+\item Preserve all nine official test subjects (2,947 windows). Hold out official training subjects \{5,15,21,29\} for validation (1,382 windows); the remaining 17 subjects provide 5,970 training windows. No person's overlapping windows cross partitions. Save row-level manifests; never tune on test results.
+\item Fit each channel's mean and standard deviation on training windows only, then standardize every split with those values (minimum denominator \(10^{-8}\)). Keep the supplied filtering and window boundaries; per-window centering is avoided to preserve posture information.
+\item Create three equally weighted training views: both sensors, accelerometer only, and gyroscope only. Zero missing streams after standardization and attach binary masks. Keep derived views in their source partition. Evaluate these states and Gaussian noise with \(\sigma\in\{0.1,0.2\}\) on both available sensors, in standardized units, using seed 2026.
+\end{enumerate}
+
+\newpage
+\section{Architecture and Training}
+The final model concatenates six standardized signal channels with two unstandardized, broadcast availability bits. A shared tokenizer uses two Conv1D--ReLU layers (8\(\to\)32\(\to\)64 channels, kernel 5, stride 2, padding 2), reducing 128 samples to 32 temporal tokens. Fixed sinusoidal positional encoding preserves token order. A Transformer encoder has two layers, model dimension 64, four attention heads, feed-forward dimension 128, pre-layer normalization, and dropout 0.1. Each head uses scaled dot-product attention with \(d_k=16\):
+\[
+ \operatorname{Attention}(Q,K,V)=\operatorname{softmax}
+ \!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V,\qquad
+ z=\frac{1}{32}\sum_{t=1}^{32}H_t.
+\]
+Mean pooling feeds an MLP (64\(\to\)32\(\to\)6, ReLU, dropout 0.3). Cross-entropy receives logits; softmax is used for prediction. The sensor mask describes missing channels, not missing temporal tokens: every token retains an available sensor. Inputs with both sensors missing are rejected. GRU is a separate comparator, not another block stacked into the final model.
+
+All models will train from scratch in Google Colab with Adam (learning rate \(10^{-3}\), weight decay \(10^{-4}\)), batch size 64, at most 60 epochs, and patience eight. Checkpoints maximize mean validation macro-F1 across the three sensor states. Learning rate \(3\times10^{-4}\) is the only planned alternative if needed. Final comparisons use seeds 42, 43, and 44, totaling 12 principal training runs. I will retain configurations, environment versions, checkpoints, curves, and runtime.
+
+\section{Baseline, Evaluation, and Success Criteria}
+The simple baseline is an MLP (ANN): flatten the six-channel window to 768 values, append two availability bits, and apply fully connected layers 770\(\to\)128\(\to\)64\(\to\)6 with ReLU and dropout 0.3 after each hidden layer. This learns a classifier without convolution, recurrence, or attention and receives the same windows, masks, and training views as all other models.
+
+The four principal models are MLP, CNN, CNN--GRU, and CNN--Transformer. The latter three share the tokenizer and 64\(\to\)32\(\to\)6 classifier. CNN uses temporal mean pooling; CNN--GRU uses a single 64-unit GRU's final hidden state; the final model uses the Transformer and mean pooling. All use identical subject partitions and augmented manifests. Parameter counts and runtime will make capacity differences explicit. If time permits, one seed-42 clean-only Transformer run will isolate missing-sensor augmentation; it is exploratory and outside the 12-run core.
+
+Primary metrics are clean macro-F1 and mean macro-F1 across the two single-sensor conditions. I will report accuracy, per-class recall, confusion matrices, noise curves, subject-level errors, parameter count, and batch-one latency on a named device. Report means and standard deviations across three seeds. Design targets are final-model clean macro-F1 \(\geq0.90\) and mean single-sensor macro-F1 \(\geq0.75\); these are unverified targets. Differences from CNN and CNN--GRU will test the value of attention, including negative results. Model choices will be frozen before final test evaluation.
+
+\section{Ethical Considerations and Limitations}
+Activity traces can reveal personal routines and enable intrusive employee or insurance monitoring. I will use the existing research dataset, retain attribution, keep this project academic, and confirm the license before redistributing data: the current UCI page and bundled README differ on commercial-use terms. I will not collect identifiable participants or release individual behavioral profiles. The small, age-limited sample, waist placement, and single phone model limit generalization to older people, disabilities, and other devices or placements. Simulated missing streams and noise do not establish real deployment reliability. With only a gyroscope, static postures may be indistinguishable; performance will be reported by class. The prototype will be presented for opt-in educational use, without medical or safety-critical claims, and will decline prediction when both sensors are missing.
+
+\section{Individual Work Plan and Code Access}
+I will work individually. Phase 1: finalize data manifests and train the MLP baseline for the progress report. Phase 2: implement CNN and CNN--GRU comparators. Phase 3: implement the compact Transformer, select configurations on validation, then run the fixed three-seed comparisons, evaluate test conditions, and analyze failures. Dates follow course deadlines; later lecture topics may require advance preparation. Optional train-only PCA/clustering supports unsupervised exploration; GAN and graph models are outside the core scope. Deliverables are code, manifests, models, plots, and conclusions. Code: \CodeLink.
+
+\clearpage
+% Check the compiled main-text pagination; references start on page 3.
+\ifnum\value{page}=3\relax\else
+  \PackageError{proposal}{Main text must occupy exactly two pages}{Adjust the layout before submission.}
+\fi
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{7pt}
+\bibitem{uci2013} J. Reyes-Ortiz, D. Anguita, A. Ghio, L. Oneto, and X. Parra. Human Activity Recognition Using Smartphones [Dataset]. UCI Machine Learning Repository, 2013. \href{https://doi.org/10.24432/C54S4K}{doi:10.24432/C54S4K}.
+\bibitem{anguita2013} D. Anguita, A. Ghio, L. Oneto, X. Parra, and J. L. Reyes-Ortiz. A public domain dataset for human activity recognition using smartphones. In \textit{Proceedings of ESANN}, pp. 437--442, 2013. \url{https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf}.
+\bibitem{ordonez2016} F. J. Ord\'{o}\~{n}ez and D. Roggen. Deep convolutional and LSTM recurrent neural networks for multimodal wearable activity recognition. \textit{Sensors}, 16(1):115, 2016. \href{https://doi.org/10.3390/s16010115}{doi:10.3390/s16010115}.
+\bibitem{neverova2016} N. Neverova, C. Wolf, G. W. Taylor, and F. Nebout. ModDrop: Adaptive multi-modal gesture recognition. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 38(8):1692--1706, 2016. \href{https://doi.org/10.1109/TPAMI.2015.2461544}{doi:10.1109/TPAMI.2015.2461544}.
+\bibitem{choi2019} J.-H. Choi and J.-S. Lee. EmbraceNet: A robust deep learning architecture for multimodal classification. \textit{Information Fusion}, 51:259--270, 2019. \href{https://doi.org/10.1016/j.inffus.2019.02.010}{doi:10.1016/j.inffus.2019.02.010}.
+\bibitem{vaswani2017} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin. Attention is all you need. In \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017. \url{https://arxiv.org/abs/1706.03762}.
+\bibitem{ek2023} S. Ek, F. Portet, and P. Lalanda. Transformer-based models to deal with heterogeneous environments in human activity recognition. \textit{Personal and Ubiquitous Computing}, 27(6):2267--2280, 2023. \href{https://doi.org/10.1007/s00779-023-01776-3}{doi:10.1007/s00779-023-01776-3}.
+\end{thebibliography}
+\endgroup
+\clearpage
+% Check that the entire proposal contains exactly three rendered pages.
+\ifnum\value{page}=4\relax\else
+  \PackageError{proposal}{Proposal must occupy exactly three pages including references}{Adjust the layout before submission.}
+\fi
+\end{document}

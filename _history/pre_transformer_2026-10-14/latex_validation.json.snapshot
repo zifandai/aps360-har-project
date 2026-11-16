@@ -1,0 +1,17 @@
+{
+  "validation_date": "2026-10-13",
+  "source_file": "/Users/zifandai/Library/CloudStorage/OneDrive-UniversityofToronto/3rd/APS360/project/project_proposal_en.tex",
+  "source_sha256": "51ca52e6ba6dc485747da948cc81530dd52db1ff94118c9e1aa0f014d25fe984",
+  "compiler": "Codex built-in LaTeX compiler",
+  "compile_status": "success",
+  "pagination_verification": "Assertions on the LaTeX page counter after clearpage at the end of main text and references both passed.",
+  "main_text_pages": 2,
+  "reference_pages": 1,
+  "total_pages": 3,
+  "official_course_template_applied": false,
+  "pdf_exported": false,
+  "visual_review_completed": false,
+  "colab_anonymous_access": "Verified: project.ipynb opens without sign-in; one empty code cell visible.",
+  "training_executed": false,
+  "diagram_revision": "2026-10-13: replaced fixed node centers and wrapping text widths with two-line short stacks and edge-based relative positioning; encoder boxes and fusion/mask boxes have 4mm vertical clearance. Native compilation and pagination assertions passed."
+}

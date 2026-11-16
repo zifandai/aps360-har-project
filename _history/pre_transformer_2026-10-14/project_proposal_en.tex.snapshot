@@ -1,0 +1,120 @@
+% APS360 proposal; prepared 2026-10-13.
+% TOPIC CONFIRMED by the student: smartphone activity recognition.
+% SUBMISSION BLOCKER: official course template and its bibliography style are not yet provided.
+% This single-file preview uses standard numeric references; references.bib is
+% supplied separately for migration to the course template's BibTeX style.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\setlist[enumerate]{leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\StudentName}{Zifan Dai}
+% Student-supplied Colab URL; teaching-team access must be checked before submission.
+\newcommand{\CodeLink}{\href{https://colab.research.google.com/drive/18ovu8A84_mvgpCIa70q3txR5KSpV8SJf?usp=sharing}{Colab notebook (shared link)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Robust Smartphone Activity Recognition\\
+with Missing-Sensor-Aware Fusion}\par\vspace{5pt}
+\StudentName\quad\textbar{}\quad APS360 Project Proposal\quad\textbar{}\quad October 13, 2026
+\end{center}
+\vspace{-5pt}
+
+\section{Introduction and Goal}
+Smartphone activity recognition can support consent-based fitness feedback, but a model that assumes complete sensor input may fail when a stream becomes unavailable. I propose to classify walking, walking upstairs, walking downstairs, sitting, standing, and lying down from accelerometer and gyroscope windows, including when either sensor is missing. The research question is whether explicit sensor-availability masks, learned fusion, and modality-dropout training improve recognition for unseen people. Temporal convolution and recurrent layers can learn movement patterns and their ordering from signals; fusion can combine complementary measurements without hand-designing every activity feature. My contribution will be a reproducible missing-sensor benchmark and a compact PyTorch model implemented and trained from scratch, with controlled ablations rather than a claim of a new state-of-the-art algorithm.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+ b/.style={draw,rounded corners=2pt,align=center,font=\small,
+   minimum height=0.85cm,minimum width=2.55cm,inner xsep=5pt,inner ysep=4pt},
+ enc/.style={b,fill=blue!6}, fus/.style={b,fill=green!8},
+ arr/.style={-{Stealth[length=2mm]},semithick}]
+% Short stacks preserve the intended two lines; positioning uses actual box edges.
+\node[enc] (ae) {\shortstack{1D CNN + GRU\\32-D representation}};
+\node[enc,below=4mm of ae] (ge) {\shortstack{1D CNN + GRU\\32-D representation}};
+\node[b,left=6mm of ae] (a) {\shortstack{Accelerometer\\\(3\times128\) samples}};
+\node[b,left=6mm of ge] (g) {\shortstack{Gyroscope\\\(3\times128\) samples}};
+\node[fus,anchor=west] (f) at ($(ae.east)!0.5!(ge.east)+(0.65,0)$)
+  {\shortstack{Masked learned\\weighted fusion}};
+\node[b,right=6.5mm of f] (c) {\shortstack{MLP + softmax\\6 activity classes}};
+\node[b,below=4mm of f,fill=orange!8] (m)
+  {\shortstack{Availability mask\\\([1,1], [1,0], [0,1]\)}};
+\draw[arr] (a)--(ae); \draw[arr] (g)--(ge);
+\draw[arr] (ae.east)--(f.west); \draw[arr] (ge.east)--(f.west);
+\draw[arr] (m)--(f); \draw[arr] (f)--(c);
+\draw[arr,dashed] (m.east) -| (c.south);
+\end{tikzpicture}
+\caption{Each available sensor is encoded separately. The mask excludes a missing sensor from fusion and also enters the classifier. Training includes clean and single-sensor views; a window with neither sensor available produces no prediction.}
+\label{fig:system}
+\end{figure}
+\vspace{-8pt}
+
+\section{Background and Related Work}
+Anguita et al.~\cite{anguita2013} introduced the smartphone HAR dataset and an engineered-feature SVM, motivating a classical comparator. DeepConvLSTM~\cite{ordonez2016} combines convolutions with recurrent units for wearable activity recognition, supporting temporal feature learning. DeepSense~\cite{yao2017} integrates sensor-specific convolution, fusion, and recurrence for mobile sensing, motivating separate encoders. ModDrop~\cite{neverova2016} randomly drops modalities during gesture-recognition training to tolerate missing signals; I will adapt that principle to two inertial streams. EmbraceNet~\cite{choi2019} uses stochastic multimodal fusion to address missing modalities; I will instead evaluate a small deterministic, explicitly masked gate. These works establish the ingredients, while my experiments will isolate their value under a fixed subject-disjoint protocol.
+
+\section{Data Source and Processing}
+UCI HAR~\cite{uci2013,anguita2013} contains 10,299 preprocessed 128-sample windows from 30 volunteers aged 19--48, sampled at 50 Hz with 50\% window overlap. I will use \texttt{total\_acc\_\{x,y,z\}} and \texttt{body\_gyro\_\{x,y,z\}}, not the redundant body-acceleration channels or supplied 561-feature vectors.
+\begin{enumerate}
+\item Download the official archive and record its SHA-256. Align the six signal files with labels and subject IDs by row; verify shapes, finite values, label ranges, and exact duplicate hashes. An initial inspection found no non-finite values or exact duplicate windows in these channels; no model has been trained.
+\item Preserve all nine official test subjects (2,947 windows). Hold out official training subjects \{5,15,21,29\} for validation (1,382 windows); the remaining 17 subjects provide 5,970 training windows. No person's overlapping windows cross partitions. Save row-level manifests; never tune on test results.
+\item Fit each channel's mean and standard deviation on training windows only, then standardize every split with those values (minimum denominator \(10^{-8}\)). Keep the supplied filtering and window boundaries; per-window centering is avoided to preserve posture information.
+\item Repurpose each training window into three equally weighted views: both sensors, accelerometer only, and gyroscope only. Zero a missing stream after standardization and attach its binary mask. Keep derived views in their source partition. Generate fixed evaluation views for the same three states and additive Gaussian noise with \(\sigma\in\{0.1,0.2\}\) on both available sensors, in standardized units, using seed 2026.
+\end{enumerate}
+
+\newpage
+\section{Architecture and Training}
+Each sensor branch will use two Conv1D--ReLU layers (3\(\to\)32\(\to\)64 channels, kernel 5, stride 1, padding 2), followed by a 32-unit GRU whose final hidden state is \(z_s\). A gate MLP (66\(\to\)16\(\to\)2, ReLU) receives both states and the two availability bits. Missing branches receive zero fusion weight:
+\[
+ \alpha_s=\frac{m_s\exp(g_s)}{\sum_j m_j\exp(g_j)},\qquad
+ z=\sum_s\alpha_s z_s,\quad m_a+m_g\geq1.
+\]
+The classifier concatenates \(z\) and the mask, then applies an MLP (34\(\to\)32\(\to\)6, ReLU, dropout 0.3) and softmax. The implementation will pass logits to cross-entropy. I will train in Google Colab with Adam (learning rate \(10^{-3}\), weight decay \(10^{-4}\)), batch size 64, at most 60 epochs, and early stopping after eight epochs without improvement. Checkpoints maximize the mean validation macro-F1 across the three sensor states. If needed, learning rate \(3\times10^{-4}\) will be compared on validation only. Final comparisons use seeds 42, 43, and 44; checkpoints, configurations, learning curves, runtime, and environment versions will be retained.
+
+\section{Baseline, Evaluation, and Success Criteria}
+The non-neural baseline will be a random forest with 300 trees, \texttt{max\_features=sqrt}, and balanced class weights. From the same standardized, masked windows, I will extract mean, population standard deviation, minimum, maximum, RMS, and lag-one autocorrelation per channel, plus two mask bits (38 features). Autocorrelation uses Pearson correlation between consecutive samples, returning zero if either variance is zero. Validation will select \texttt{max\_depth} from \{12, None\} and \texttt{min\_samples\_leaf} from \{1,3\}. It will receive the same three training views and evaluation corruptions as the proposed model.
+
+Neural comparisons will include a clean-trained early-fusion CNN--GRU, the same early-fusion model with masks and identical augmented training, and the proposed separate encoders with fixed equal weights over available sensors. Early fusion uses one six-channel branch with the same layer widths. These comparisons separate the effects of missing-sensor training, separate encoders, and learned gating.
+
+Primary metrics are macro-F1 on clean input and the mean macro-F1 of the two single-sensor conditions. I will also report accuracy, per-class recall, confusion matrices, noise-performance curves, parameter count, and batch-one inference latency on a named device. Report means and standard deviations across the three training seeds; subject-level error summaries will reveal whether gains are uneven. Design targets are clean macro-F1 \(\geq0.90\) and a \(\geq5\) percentage-point gain in mean single-sensor macro-F1 over clean-trained early fusion, with at most a two-point clean-performance loss. These are hypotheses, not achieved results. All model choices will be frozen before final test evaluation. A negative result will still be analyzed through the baseline and ablations.
+
+\section{Ethical Considerations and Limitations}
+Activity traces can reveal personal routines and enable intrusive employee or insurance monitoring. I will use the existing research dataset, retain attribution, keep this project academic, and confirm the license before redistributing data: the current UCI page and bundled README differ on commercial-use terms. I will not collect identifiable participants or release individual behavioral profiles. The small, age-limited sample, waist placement, and single phone model limit generalization to older people, disabilities, and other devices or placements. Simulated missing streams and noise do not establish real deployment reliability. With only a gyroscope, static postures may be indistinguishable; performance will be reported by class. The prototype will be presented for opt-in educational use, without medical or safety-critical claims, and will decline prediction when both sensors are missing.
+
+\section{Individual Work Plan and Code Access}
+I will complete all work individually. Week 1: finalize data manifests and preprocessing, implement the random forest, and train an initial neural model for the progress report. Week 2: implement masked fusion and run validation experiments. Week 3: freeze model choices, evaluate all test conditions and ablations, analyze failures, and prepare the final report. Actual milestone dates will follow the course deadlines. The deliverables are reproducible code, preprocessing manifests, saved models, plots, and documented conclusions. Code repository or Colab notebook: \CodeLink.
+
+\clearpage
+% Check the compiled main-text pagination; references start on page 3.
+\ifnum\value{page}=3\relax\else
+  \PackageError{proposal}{Main text must occupy exactly two pages}{Adjust the layout before submission.}
+\fi
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{7pt}
+\bibitem{uci2013} J. Reyes-Ortiz, D. Anguita, A. Ghio, L. Oneto, and X. Parra. Human Activity Recognition Using Smartphones [Dataset]. UCI Machine Learning Repository, 2013. \href{https://doi.org/10.24432/C54S4K}{doi:10.24432/C54S4K}.
+\bibitem{anguita2013} D. Anguita, A. Ghio, L. Oneto, X. Parra, and J. L. Reyes-Ortiz. A public domain dataset for human activity recognition using smartphones. In \textit{Proceedings of ESANN}, pp. 437--442, 2013. \url{https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf}.
+\bibitem{ordonez2016} F. J. Ord\'{o}\~{n}ez and D. Roggen. Deep convolutional and LSTM recurrent neural networks for multimodal wearable activity recognition. \textit{Sensors}, 16(1):115, 2016. \href{https://doi.org/10.3390/s16010115}{doi:10.3390/s16010115}.
+\bibitem{yao2017} S. Yao, S. Hu, Y. Zhao, A. Zhang, and T. Abdelzaher. DeepSense: A unified deep learning framework for time-series mobile sensing data processing. In \textit{Proceedings of the 26th International Conference on World Wide Web}, pp. 351--360, 2017. \href{https://doi.org/10.1145/3038912.3052577}{doi:10.1145/3038912.3052577}.
+\bibitem{neverova2016} N. Neverova, C. Wolf, G. W. Taylor, and F. Nebout. ModDrop: Adaptive multi-modal gesture recognition. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 38(8):1692--1706, 2016. \href{https://doi.org/10.1109/TPAMI.2015.2461544}{doi:10.1109/TPAMI.2015.2461544}.
+\bibitem{choi2019} J.-H. Choi and J.-S. Lee. EmbraceNet: A robust deep learning architecture for multimodal classification. \textit{Information Fusion}, 51:259--270, 2019. \href{https://doi.org/10.1016/j.inffus.2019.02.010}{doi:10.1016/j.inffus.2019.02.010}.
+\end{thebibliography}
+\endgroup
+\clearpage
+% Check that the entire proposal contains exactly three rendered pages.
+\ifnum\value{page}=4\relax\else
+  \PackageError{proposal}{Proposal must occupy exactly three pages including references}{Adjust the layout before submission.}
+\fi
+\end{document}
