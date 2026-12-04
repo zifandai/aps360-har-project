@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "project": "APS360 Smartphone Activity Recognition",
+  "evaluation_as_of": "2026-12-03",
+  "units": {
+    "accuracy_macro_f1_and_ci": "Fractions on a 0-1 scale.",
+    "effects_pp": "Percentage points.",
+    "first_round_dispersion": "Sample standard deviation across training seeds."
+  },
+  "class_order": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "sensor_modes": {
+    "both_sensors": "Accelerometer XYZ and gyroscope XYZ.",
+    "accelerometer_only": "Accelerometer XYZ with gyroscope masked.",
+    "gyroscope_only": "Gyroscope XYZ with accelerometer masked."
+  },
+  "uci_har_first_round": {
+    "dataset": "UCI HAR",
+    "split": "Official held-out test split",
+    "cohort": {
+      "train": {
+        "subjects": 17,
+        "windows": 5970
+      },
+      "validation": {
+        "subjects": 4,
+        "windows": 1382
+      },
+      "test": {
+        "subjects": 9,
+        "windows": 2947
+      }
+    },
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "models": [
+      {
+        "model": "M0",
+        "architecture": "MLP",
+        "training_condition": "aug",
+        "parameters": 107334,
+        "test_modes": {
+          "both_sensors": {
+            "accuracy": {
+              "mean": 0.89311164,
+              "sample_sd": 0.00391332
+            },
+            "macro_f1": {
+              "mean": 0.89235174,
+              "sample_sd": 0.00405112
+            }
+          },
+          "accelerometer_only": {
+            "accuracy": {
+              "mean": 0.83655695,
+              "sample_sd": 0.00039182
+            },
+            "macro_f1": {
+              "mean": 0.83519865,
+              "sample_sd": 0.00033154
+            }
+          },
+          "gyroscope_only": {
+            "accuracy": {
+              "mean": 0.73091279,
+              "sample_sd": 0.02737224
+            },
+            "macro_f1": {
+              "mean": 0.73680588,
+              "sample_sd": 0.02683182
+            }
+          }
+        }
+      },
+      {
+        "model": "M1",
+        "architecture": "CNN",
+        "training_condition": "aug",
+        "parameters": 13894,
+        "test_modes": {
+          "both_sensors": {
+            "accuracy": {
+              "mean": 0.90544056,
+              "sample_sd": 0.0016036
+            },
+            "macro_f1": {
+              "mean": 0.90538167,
+              "sample_sd": 0.00285747
+            }
+          },
+          "accelerometer_only": {
+            "accuracy": {
+              "mean": 0.85850017,
+              "sample_sd": 0.01171051
+            },
+            "macro_f1": {
+              "mean": 0.85858505,
+              "sample_sd": 0.01281545
+            }
+          },
+          "gyroscope_only": {
+            "accuracy": {
+              "mean": 0.75183803,
+              "sample_sd": 0.01462395
+            },
+            "macro_f1": {
+              "mean": 0.75584399,
+              "sample_sd": 0.01486439
+            }
+          }
+        }
+      },
+      {
+        "model": "M2",
+        "architecture": "CNN-GRU",
+        "training_condition": "aug",
+        "parameters": 38854,
+        "test_modes": {
+          "both_sensors": {
+            "accuracy": {
+              "mean": 0.89220676,
+              "sample_sd": 0.00539023
+            },
+            "macro_f1": {
+              "mean": 0.89231645,
+              "sample_sd": 0.00678629
+            }
+          },
+          "accelerometer_only": {
+            "accuracy": {
+              "mean": 0.86788825,
+              "sample_sd": 0.00494457
+            },
+            "macro_f1": {
+              "mean": 0.86854004,
+              "sample_sd": 0.00553178
+            }
+          },
+          "gyroscope_only": {
+            "accuracy": {
+              "mean": 0.7780794,
+              "sample_sd": 0.02733435
+            },
+            "macro_f1": {
+              "mean": 0.7806412,
+              "sample_sd": 0.0270797
+            }
+          }
+        }
+      },
+      {
+        "model": "M3-clean",
+        "architecture": "CNN-Transformer (B0)",
+        "training_condition": "clean",
+        "parameters": 169638,
+        "test_modes": {
+          "both_sensors": {
+            "accuracy": {
+              "mean": 0.91381065,
+              "sample_sd": 0.01462264
+            },
+            "macro_f1": {
+              "mean": 0.91313885,
+              "sample_sd": 0.01551574
+            }
+          },
+          "accelerometer_only": {
+            "accuracy": {
+              "mean": 0.66655356,
+              "sample_sd": 0.05156708
+            },
+            "macro_f1": {
+              "mean": 0.63771863,
+              "sample_sd": 0.0731178
+            }
+          },
+          "gyroscope_only": {
+            "accuracy": {
+              "mean": 0.39045357,
+              "sample_sd": 0.06865366
+            },
+            "macro_f1": {
+              "mean": 0.32341611,
+              "sample_sd": 0.12411084
+            }
+          }
+        }
+      },
+      {
+        "model": "M3-aug",
+        "architecture": "CNN-Transformer (B0)",
+        "training_condition": "aug",
+        "parameters": 169638,
+        "test_modes": {
+          "both_sensors": {
+            "accuracy": {
+              "mean": 0.92093655,
+              "sample_sd": 0.00579844
+            },
+            "macro_f1": {
+              "mean": 0.91990888,
+              "sample_sd": 0.00618712
+            }
+          },
+          "accelerometer_only": {
+            "accuracy": {
+              "mean": 0.87863364,
+              "sample_sd": 0.01347664
+            },
+            "macro_f1": {
+              "mean": 0.87940527,
+              "sample_sd": 0.01459085
+            }
+          },
+          "gyroscope_only": {
+            "accuracy": {
+              "mean": 0.80104061,
+              "sample_sd": 0.0127523
+            },
+            "macro_f1": {
+              "mean": 0.80225156,
+              "sample_sd": 0.01362979
+            }
+          }
+        }
+      }
+    ],
+    "paired_b0_intervention": {
+      "shared_design": "Same architecture, within-seed initialization and slot order, 60 epochs, and 16,800 updates.",
+      "clean_training": "Three complete-input views per training window.",
+      "augmented_training": "One complete-input view and one view for each single sensor.",
+      "mean_single_sensor_macro_f1": {
+        "clean": 0.48056737,
+        "augmented": 0.84082842
+      },
+      "paired_macro_f1_gain_pp": {
+        "both_sensors": {
+          "mean": 0.6770030186346107,
+          "sample_std": 2.097285764833989
+        },
+        "accelerometer_only": {
+          "mean": 24.16866449242124,
+          "sample_std": 8.767400669693489
+        },
+        "gyroscope_only": {
+          "mean": 47.88354519447331,
+          "sample_std": 11.100106570281833
+        }
+      },
+      "paired_mean_single_sensor_macro_f1_gain_pp": {
+        "mean": 36.026104843447264,
+        "sample_std": 9.17944060614082
+      }
+    },
+    "sources": [
+      "uci_architectures",
+      "uci_sensor_pair",
+      "uci_paired_effects"
+    ]
+  },
+  "frozen_c192_release": {
+    "model": "C192 / aug / seed 42 / m3-structure-v2",
+    "parameters": 1417958,
+    "checkpoint_sha256": "62867a4f8063573eddf6e9fe8651c64a84f219971812d06379503c4a05e5d4ef",
+    "preprocessing_sha256": "3df67cc25fd4b30d04b71698209bcb13f98ce2d6b2dc8a20a9635fd7f83c4b31",
+    "freeze_date": "2026-11-30",
+    "uci_har": {
+      "evaluation": "Previously benchmarked official UCI HAR test split. The released C192 checkpoint was fixed before scoring.",
+      "subjects": 9,
+      "windows": 2947,
+      "modes": {
+        "both_sensors": {
+          "correct_windows": 2688,
+          "accuracy": 0.91211401,
+          "macro_f1": 0.91025204
+        },
+        "accelerometer_only": {
+          "correct_windows": 2556,
+          "accuracy": 0.8673227,
+          "macro_f1": 0.86687333
+        },
+        "gyroscope_only": {
+          "correct_windows": 2302,
+          "accuracy": 0.78113336,
+          "macro_f1": 0.78133869
+        }
+      },
+      "source": "frozen_uci_test"
+    },
+    "usc_had": {
+      "evaluation": "External zero-shot test with native axes and no target-label fitting.",
+      "subjects": 14,
+      "trials": 420,
+      "windows": 5911,
+      "windows_by_class": {
+        "WALKING": 1395,
+        "WALKING_UPSTAIRS": 731,
+        "WALKING_DOWNSTAIRS": 682,
+        "SITTING": 918,
+        "STANDING": 825,
+        "LAYING": 1360
+      },
+      "dataset_sha256": "7b9c1ff39aa5a7055656aa2dbdbb17283a9f1abcf467a8605ec5315b67111341",
+      "modes": {
+        "both_sensors": {
+          "correct_windows": 3895,
+          "accuracy": 0.65894096,
+          "macro_f1": 0.63055385,
+          "macro_f1_subject_bootstrap_95ci": [
+            0.53932762,
+            0.72299937
+          ]
+        },
+        "accelerometer_only": {
+          "correct_windows": 3617,
+          "accuracy": 0.61191,
+          "macro_f1": 0.56082397,
+          "macro_f1_subject_bootstrap_95ci": [
+            0.48123832,
+            0.64052375
+          ]
+        },
+        "gyroscope_only": {
+          "correct_windows": 2879,
+          "accuracy": 0.48705803,
+          "macro_f1": 0.49075888,
+          "macro_f1_subject_bootstrap_95ci": [
+            0.38442279,
+            0.58960394
+          ]
+        }
+      },
+      "dual_sensor_macro_f1_change_from_uci_pp": -27.96981913,
+      "walking_error": {
+        "total_walking_windows": 1395,
+        "walking_predicted_as_downstairs": 1086,
+        "walking_recall": 0.17275986
+      },
+      "sources": [
+        "frozen_usc_test",
+        "usc_preprocessing_protocol"
+      ]
+    },
+    "source": "frozen_model_manifest"
+  },
+  "adapted_usc_had": {
+    "evaluation_date": "2026-12-03",
+    "model": "USC-adapted per-mode routes with confidence-weighted gait specialization in dual-sensor mode",
+    "development_subjects": [
+      1,
+      2,
+      3
+    ],
+    "development_windows": 1056,
+    "held_out_subjects": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "held_out_windows": 4855,
+    "evaluation": "Fixed 11-subject development benchmark reused across adaptation rounds. Fit and configuration selection use three separate USC-HAD development subjects.",
+    "mode_selection_metric": "Mean equally weighted leave-one-person-out development accuracy.",
+    "acceptance_accuracy": "Fraction of correct predictions over all held-out windows pooled together.",
+    "modes": {
+      "both_sensors": {
+        "correct_windows": 4413,
+        "accuracy": 0.90895984,
+        "macro_f1": 0.89876164,
+        "macro_f1_subject_bootstrap_95ci": [
+          0.83499228,
+          0.94859134
+        ],
+        "route": "confidence-gait"
+      },
+      "accelerometer_only": {
+        "correct_windows": 3776,
+        "accuracy": 0.77775489,
+        "macro_f1": 0.78637167,
+        "macro_f1_subject_bootstrap_95ci": [
+          0.71756478,
+          0.8459899
+        ],
+        "route": "stride-specialist"
+      },
+      "gyroscope_only": {
+        "correct_windows": 3428,
+        "accuracy": 0.70607621,
+        "macro_f1": 0.70374942,
+        "macro_f1_subject_bootstrap_95ci": [
+          0.60934331,
+          0.79937344
+        ],
+        "route": "stride-specialist"
+      }
+    },
+    "best_observed_accelerometer_accuracy_alternative": {
+      "model": "USC target-domain fine-tuning v1",
+      "correct_windows": 3778,
+      "accuracy": 0.77816684,
+      "macro_f1": 0.75439826,
+      "macro_f1_subject_bootstrap_95ci": [
+        0.63406949,
+        0.86033634
+      ],
+      "source": "usc_target_fine_tune"
+    },
+    "dual_sensor_diagnostics": {
+      "acceptance_target_accuracy": 0.9,
+      "required_correct_windows": 4370,
+      "correct_windows_above_target": 43,
+      "subject_accuracy_range": [
+        0.7628866,
+        0.99326599
+      ],
+      "subjects_at_or_above_target": 7,
+      "walking_recall": 0.85872139,
+      "standing_recall": 0.70098731,
+      "walking_predicted_as_downstairs": 168,
+      "standing_predicted_as_sitting": 210
+    },
+    "same_cohort_dual_sensor_progression": [
+      {
+        "stage": "Frozen release C192, native axes",
+        "accuracy": 0.63398558,
+        "macro_f1": 0.60742523,
+        "correct_windows": 3078,
+        "source": "usc_standing_calibration_v1"
+      },
+      {
+        "stage": "Frozen release C192, standing rotation",
+        "accuracy": 0.69742533,
+        "macro_f1": 0.68619584,
+        "correct_windows": 3386,
+        "source": "usc_standing_calibration_v1"
+      },
+      {
+        "stage": "UCI-validation-selected C192, standing rotation",
+        "accuracy": 0.76065911,
+        "macro_f1": 0.74462099,
+        "correct_windows": 3693,
+        "source": "usc_standing_calibration_v2"
+      },
+      {
+        "stage": "Target-domain fine-tuning and UCI replay",
+        "accuracy": 0.81524202,
+        "macro_f1": 0.80859349,
+        "correct_windows": 3958,
+        "source": "usc_target_fine_tune"
+      },
+      {
+        "stage": "RealWorld replay and per-mode routing",
+        "accuracy": 0.83439753,
+        "macro_f1": 0.83054087,
+        "correct_windows": 4051,
+        "source": "usc_replay_routes"
+      },
+      {
+        "stage": "Dynamic-class specialist",
+        "accuracy": 0.85025747,
+        "macro_f1": 0.8461302,
+        "correct_windows": 4128,
+        "source": "usc_gait_expert_routes"
+      },
+      {
+        "stage": "Gravity-frame stride features",
+        "accuracy": 0.85520082,
+        "macro_f1": 0.85099947,
+        "correct_windows": 4152,
+        "source": "usc_stride_routes"
+      },
+      {
+        "stage": "Cross-dataset gait training",
+        "accuracy": 0.88444902,
+        "macro_f1": 0.87663013,
+        "correct_windows": 4294,
+        "source": "usc_domain_gait_routes"
+      },
+      {
+        "stage": "Confidence-weighted gait routing",
+        "accuracy": 0.90895984,
+        "macro_f1": 0.89876164,
+        "correct_windows": 4413,
+        "source": "adapted_usc_test"
+      }
+    ],
+    "frozen_weights_standing_rotation_macro_f1_gain_pp": 7.87706036,
+    "sources": [
+      "adapted_usc_test",
+      "adapted_usc_selection",
+      "adapted_best_mode_lineage"
+    ]
+  },
+  "provenance": {
+    "uci_architectures": {
+      "original_artifact": "runs/reports/uci-v1/test/architecture_comparators.csv",
+      "sha256": "eb5a13cedd19ded4555b725b830ea126698126725037df7f563363bd1673eb0e",
+      "repository_copy": "evidence/uci-architecture-comparators.csv"
+    },
+    "uci_sensor_pair": {
+      "original_artifact": "runs/reports/uci-v1/test/m3_sensor_conditions.csv",
+      "sha256": "ea1049fca5f8593a36629a0912f0f952f187e3683269515af168569aac1e51a4",
+      "repository_copy": "evidence/uci-m3-sensor-conditions.csv"
+    },
+    "uci_paired_effects": {
+      "original_artifact": "runs/reports/uci-v1/test/paired_m3.json",
+      "sha256": "d4e2abb841d3b9e9db89f7e719a2877477292e0690cc6c4dd3189f4d630c7969",
+      "repository_copy": "evidence/uci-paired-m3.json"
+    },
+    "frozen_model_manifest": {
+      "original_artifact": "experiments/m3/C192/reports/frozen-evaluation-2026-11-30/model-freeze.json",
+      "sha256": "2889b1a253839e03069423c18244435082fe6cade008f6d7b59590d9e3337d47"
+    },
+    "frozen_uci_test": {
+      "original_artifact": "experiments/m3/C192/runs/aug/42/m3-structure-v2/metrics_test.json",
+      "sha256": "b418f457a467e13bc612677f3b861cb30fd5689325fce83b3a4ebc346a290449"
+    },
+    "frozen_usc_test": {
+      "original_artifact": "experiments/m3/C192/reports/frozen-evaluation-2026-11-30/usc-had-metrics.json",
+      "sha256": "965d8e6f84f9ee03b2935813aae778cb08f3f44451c9719061d9c60a642e50ee"
+    },
+    "usc_preprocessing_protocol": {
+      "original_artifact": "experiments/m3/C192/reports/frozen-evaluation-2026-11-30/usc-had-protocol.json",
+      "sha256": "279f80d61f56d2b5c158675f0b2d2938e1ffc6f896156bd5112ac442b5d88e08"
+    },
+    "adapted_usc_test": {
+      "original_artifact": "experiments/m3/C192/reports/usc-confidence-gait-routes-v1/metrics.json",
+      "sha256": "efe8e0855d4322e23ed12bb57d86adacba2d319fa1197469d6be173b1bdbf9e1"
+    },
+    "adapted_usc_selection": {
+      "original_artifact": "experiments/m3/C192/reports/usc-confidence-gait-routes-v1/selection.json",
+      "sha256": "f87a135237ca3210838f9452fc431a993f7877019c794433db82593fb838825d",
+      "repository_copy": "evidence/usc-adaptation-selection.json"
+    },
+    "adapted_best_mode_lineage": {
+      "original_artifact": "experiments/m3/C192/reports/usc-confidence-gait-routes-v1/best-mode-checkpoints.json",
+      "sha256": "c6285b268beacbbffb267b8c1a31502c54d557834f388a2981a280ae09ff2cca"
+    },
+    "usc_standing_calibration_v1": {
+      "original_artifact": "experiments/m3/C192/reports/usc-standing-calibration-v1/metrics.json",
+      "sha256": "bc39f008d8946c1bf2927f1d808450350345a69c7a3b40af2c9bbdad51a2c805"
+    },
+    "usc_standing_calibration_v2": {
+      "original_artifact": "experiments/m3/C192/reports/usc-standing-calibration-v2/metrics.json",
+      "sha256": "c8dd901baecb96285a24eb2749d13ce1b22b57de2f3cf7c894b5c46f365dfc58"
+    },
+    "usc_target_fine_tune": {
+      "original_artifact": "experiments/m3/C192/reports/usc-target-adaptation-v1/metrics.json",
+      "sha256": "d45e4b50ea8e2e67ffb69f6b841ec54a428fab826c1a06b62c0ecd6ea97316bd"
+    },
+    "usc_replay_routes": {
+      "original_artifact": "experiments/m3/C192/reports/usc-sensor-routes-v1/metrics.json",
+      "sha256": "568d0c920ee082251820fadb11580ee0022c839e3df45b934caf5065cd6903e5"
+    },
+    "usc_gait_expert_routes": {
+      "original_artifact": "experiments/m3/C192/reports/usc-sensor-routes-v2/metrics.json",
+      "sha256": "25a40e848858356d417a33dbfc10c153562b5b9f4a4bb5ca7b0724798967ffb8"
+    },
+    "usc_stride_routes": {
+      "original_artifact": "experiments/m3/C192/reports/usc-stride-routes-v1/metrics.json",
+      "sha256": "eaf770bfcbd7493b2c5bcd2806c84b033c98054c4210d61003911acfb3fb53a5"
+    },
+    "usc_domain_gait_routes": {
+      "original_artifact": "experiments/m3/C192/reports/usc-domain-gait-routes-v1/metrics.json",
+      "sha256": "e589fd82e1f924cb7419ed1618bdb0e207bec30dd5c883e60760ba1252863c96"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Human Activity Recognition · APS360</title>
+    <link rel="stylesheet" href="/vendor/zumly-1.2.4.css">
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/vendor/zumly-1.2.4.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>APS360</span>
+        </div>
+        <div class="header-status">
+          <span id="model-version" class="model-version" hidden></span>
+          <span id="model-status" class="model-status" data-state="connecting" role="status">Connecting…</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div id="views" class="zumly-canvas"></div>
+      <noscript><p class="noscript">Enable JavaScript, then reload this page.</p></noscript>
+    </div>
+
+    <template id="prediction-template">
+      <main class="page">
+        <div class="page-heading">
+          <h1>Human activity recognition</h1>
+          <p>Use the local C192 model to identify an activity from a sensor CSV.</p>
+        </div>
+
+        <div class="notice notice-error" id="model-notice" hidden>
+          <p id="model-error" role="alert"></p>
+          <button type="button" class="button button-small" id="retry-model">Check again</button>
+        </div>
+
+        <form id="prediction-form" class="workspace">
+          <section class="panel file-panel" aria-labelledby="file-heading">
+            <div class="panel-heading file-heading">
+              <div>
+                <h2 id="file-heading">Sensor CSV</h2>
+                <p>128 samples at 50 Hz · 6 columns · UTF-8</p>
+              </div>
+              <a href="/template.csv" download="sensor-template.csv" class="text-link">Download template</a>
+            </div>
+
+            <div id="dropzone" class="dropzone">
+              <span class="file-icon" aria-hidden="true">CSV</span>
+              <div class="file-actions">
+                <button type="button" class="button button-accent" id="choose-file">Choose CSV</button>
+                <button type="button" class="button" id="use-example">Run example</button>
+              </div>
+              <p>Or drop one CSV file here</p>
+              <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+            </div>
+
+            <div class="file-summary" id="file-summary" hidden>
+              <strong id="file-name" dir="auto"></strong>
+              <span id="file-status" role="status"></span>
+            </div>
+            <p class="notice notice-error file-error" id="file-error" role="alert" hidden></p>
+            <div id="preview" class="preview" hidden>
+              <div class="preview-title" id="preview-title">Input preview</div>
+              <div class="table-scroll" role="region" aria-labelledby="preview-title" tabindex="0">
+                <table aria-labelledby="preview-title">
+                  <thead><tr id="preview-headers"></tr></thead>
+                  <tbody id="preview-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel mode-panel" aria-labelledby="mode-heading">
+            <fieldset>
+              <legend id="mode-heading">Sensor mode</legend>
+              <label class="mode-option">
+                <input type="radio" name="condition" value="clean" checked>
+                <span><strong>Both sensors</strong><small>Accelerometer and gyroscope</small></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="condition" value="acc_only">
+                <span><strong>Accelerometer only</strong><small>Uses the first three columns</small></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="condition" value="gyro_only">
+                <span><strong>Gyroscope only</strong><small>Uses the last three columns</small></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="condition" value="all">
+                <span><strong>Compare all three modes</strong><small>Runs each mode on the same input</small></span>
+              </label>
+            </fieldset>
+            <p id="mode-hint" class="mode-hint" aria-live="polite" hidden></p>
+            <div role="status">
+              <div id="signal-feedback" class="notice signal-feedback" hidden>
+                <strong id="signal-summary"></strong>
+                <p id="signal-error" hidden></p>
+                <ul id="signal-warnings" class="signal-warnings" hidden></ul>
+              </div>
+            </div>
+            <button class="button button-primary run-button" type="submit" id="run-prediction" disabled>
+              <span id="run-label">Run prediction</span>
+            </button>
+            <p class="run-status" id="run-status" role="status" hidden></p>
+            <p class="notice notice-error run-error" id="run-error" role="alert" hidden></p>
+          </section>
+        </form>
+
+        <details class="csv-guide">
+          <summary>CSV columns and sampling requirements</summary>
+          <div class="guide-content">
+            <p>Use 128 samples in chronological order, recorded at 50 Hz. Include gravity in the acceleration and report it in g. Report angular velocity in rad/s. Match the coordinate axes and signal preprocessing of the training data.</p>
+            <p>Use the following comma-separated header in this order.</p>
+            <code>total_acc_x,total_acc_y,total_acc_z,body_gyro_x,body_gyro_y,body_gyro_z</code>
+          </div>
+        </details>
+
+        <footer class="page-footer">
+          <span>CSV files and predictions stay on this device</span>
+          <a href="/example-attribution.txt" target="_blank" rel="noopener">Example data source</a>
+        </footer>
+      </main>
+    </template>
+
+    <template id="results-template">
+      <main class="page results-page">
+        <button type="button" class="button back-button" id="back-to-prediction">Back to prediction</button>
+        <div class="page-heading results-heading">
+          <div>
+            <h1 id="result-heading" tabindex="-1">Prediction results</h1>
+            <p>Each sensor mode returns one prediction for the full window.</p>
+          </div>
+          <button class="button button-primary" type="button" id="download-results">Download results CSV</button>
+        </div>
+        <dl class="result-metadata">
+          <div><dt>Input file</dt><dd id="result-filename" dir="auto"></dd></div>
+          <div><dt>Model version</dt><dd id="result-version"></dd></div>
+          <div id="result-expected" hidden><dt>Known activity in the built-in example</dt><dd>Walking</dd></div>
+        </dl>
+        <p id="result-disagreement" class="notice notice-warning result-notice" hidden>
+          <strong>The sensor modes disagree.</strong> Compare the activity labels and review the input before relying on a result.
+        </p>
+        <div id="result-quality" class="notice notice-warning result-notice" hidden>
+          <strong>Signal warnings</strong>
+          <ul id="result-warnings" class="signal-warnings"></ul>
+        </div>
+        <p class="score-explanation">The softmax score reflects the model’s preference among six activities. An incorrect prediction can still have a high score.</p>
+        <div class="results-grid" id="result-predictions"></div>
+      </main>
+    </template>
+
+    <template id="result-card-template">
+      <article class="panel result-card">
+        <h2 class="result-mode"></h2>
+        <p class="result-activity"></p>
+        <div class="result-score">
+          <span>Softmax score</span>
+          <strong class="score-value"></strong>
+        </div>
+        <meter min="0" max="1" aria-label="Softmax score"></meter>
+      </article>
+    </template>
+  </body>
+</html>

@@ -7,6 +7,7 @@ Desktop.ini
 
 # Local Python environments and caches
 .venv/
+.venv-cpu/
 venv/
 __pycache__/
 *.py[cod]
@@ -18,6 +19,9 @@ __pycache__/
 
 # Downloaded data and generated training results
 /data/
+/dist/
+/experiments/m3/*/runs/
+/experiments/m3/tuning/
 /runs/
 /checkpoints/
 *.pt

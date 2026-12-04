@@ -1,0 +1,12 @@
+C192 Example Data Attribution
+
+Jorge Reyes-Ortiz, Davide Anguita, Luca Oneto, Alessandro Ghio, and Xavier Parra (2013).
+Human Activity Recognition Using Smartphones [Dataset]. UCI Machine Learning Repository.
+https://doi.org/10.24432/C54S4K
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The example takes the six Inertial Signals channels at zero-based row 767 of the official
+training files (project validation index 79, labeled WALKING). It arranges the original
+values in six CSV columns and adds headers.

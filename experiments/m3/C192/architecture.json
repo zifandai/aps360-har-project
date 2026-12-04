@@ -1,0 +1,15 @@
+{
+  "model": "m3",
+  "variant": "C192",
+  "architecture": {
+    "stem_width": 64,
+    "width": 192,
+    "layers": 3,
+    "heads": 4,
+    "feedforward": 768,
+    "classifier_hidden": 96,
+    "encoder_dropout": 0.1,
+    "classifier_dropout": 0.3
+  },
+  "parameters": 1417958
+}

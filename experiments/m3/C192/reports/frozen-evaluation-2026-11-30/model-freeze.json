@@ -1,0 +1,26 @@
+{
+  "frozen_at": "2026-11-30T17:17:02.8647102-05:00",
+  "model_version": "C192 / aug / seed 42 / m3-structure-v2",
+  "selection": "Exact checkpoint of the already released Windows predictor, fixed before this C192 test.",
+  "model_weights_field": "selected_model",
+  "checkpoint": "experiments/m3/C192/runs/aug/42/m3-structure-v2/checkpoint.pt",
+  "checkpoint_sha256": "62867a4f8063573eddf6e9fe8651c64a84f219971812d06379503c4a05e5d4ef",
+  "preprocessing": "data/uci_har/preprocessing.json",
+  "preprocessing_sha256": "3df67cc25fd4b30d04b71698209bcb13f98ce2d6b2dc8a20a9635fd7f83c4b31",
+  "uci_manifest": "data/uci_har/manifest.csv",
+  "uci_manifest_sha256": "5db47e8ee3951875230a3a73799c65dd8c34571eaffae616797dd4f20b44ae4c",
+  "uci_protocol": "Complete official test split, nine subjects and 2947 windows; previously used for B0 benchmarking. No tuning on this C192 test.",
+  "primary_conditions": [
+    "clean",
+    "acc_only",
+    "gyro_only"
+  ],
+  "metrics": [
+    "macro_f1",
+    "accuracy",
+    "per_class_recall",
+    "confusion_matrix",
+    "per_subject"
+  ],
+  "command": ".\\scripts\\python.ps1 -m aps360_har evaluate --model m3 --variant C192 --condition aug --seed 42 --run-id m3-structure-v2 --device cuda --split test"
+}

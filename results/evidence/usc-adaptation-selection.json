@@ -1,0 +1,447 @@
+{
+  "protocol": "Only USC-HAD subjects 1\u20133 held-person development predictions determine routes.",
+  "fit_subjects": [
+    1,
+    2,
+    3
+  ],
+  "test_subjects": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "development_windows": 1056,
+  "prepared_data_sha256": "e1776985c451ea6addb2b065a6aa374f180f3643099083489281826f38499a74",
+  "preprocessing_sha256": "3df67cc25fd4b30d04b71698209bcb13f98ce2d6b2dc8a20a9635fd7f83c4b31",
+  "candidate_inputs": {
+    "stride-specialist": {
+      "oof.npz": "ba62a4093749d1e3b4a00e5328937cb225633f8fa4063bfd7d8285c9d75ef291",
+      "checkpoint.pt": "d1dfd270d277b679bc09f36e5803a304af1af30166774da2f5fb8425babaa37e",
+      "selection.json": "8f1ad61f6458e3ec00de6cdb9b82a90d03f864352c431a6d84cf39b64420f409"
+    },
+    "phase-shifted-head": {
+      "gravity-tta-dev-oof.npz": "03e43ed295002c9941f287fa667b3ef7034330ed36b32b9b2537ee05bea2084d",
+      "robust-heads-fit1-3.pt": "fdcde0e1c118aa6eae57067ceceb9ca9283f47cddb4c4a87388b5bd90825f1ec",
+      "gravity_tta.py": "8c75406c2426b941899499e4236d0f973108e5ffbd8ccd28b06933e155ccfd1f",
+      "gravity-tta-dev.json": "25f72dae2a450dac3986481b277eab6f18e52a40d77c0381db53961fb5e45fc0",
+      "head_robust.py": "a60e0502e57322d3d8022d4db062ab97ba00d8a617cdd09e17d8bf557e985c25",
+      "head_pilot.py": "044f68766d08602283cf0bc2d6a10cdb85561f028f2a0bacba53c0e5b40a0ef2"
+    },
+    "device-style": {
+      "style-dev-oof.npz": "e275c253e728f971d1cc45e5ea4f1779e00a6c1cbdcc47e4ad78f1959a8cb0ab",
+      "style-fit1-3.pt": "8eb4b73f45840b08aa3ae4d80b106ccf9f814f2d941685345a5d146fd3215670",
+      "device_style.py": "f45b626f45b36089ad6d9144150e10315d8786a1d9d2679498b70ca85ce4fcb0",
+      "head_pilot.py": "044f68766d08602283cf0bc2d6a10cdb85561f028f2a0bacba53c0e5b40a0ef2"
+    },
+    "confidence-gait": {
+      "oof.npz": "c9ea43fdb540d28873071fc58c106c0bdb1dfa3d419a091b35ccb909053f1572",
+      "checkpoint.pt": "69485fd825ed94d8219a1a06a3ec1fc6f2af8abf599452ba06e49c8073ed0758",
+      "selection.json": "59c074968192e1f77e66dc1bd65b027691f241b920bad0b1132a51a3ef108035"
+    }
+  },
+  "selection_rule": "Maximize mean of equally weighted subject accuracies per sensor mode; break ties with pooled macro F1 and fewer constituent models.",
+  "ensemble_policy": "Single model or pair with development weights 1/3, 1/2 or 2/3.",
+  "clean_candidate_subset": [
+    "confidence-gait"
+  ],
+  "routes": {
+    "clean": {
+      "weights": {
+        "confidence-gait": 1.0
+      },
+      "accuracy_by_subject": {
+        "1": 0.977924944812362,
+        "2": 0.952513966480447,
+        "3": 1.0
+      },
+      "mean_subject_accuracy": 0.9768129704309363,
+      "pooled_accuracy": 0.9744318181818182,
+      "macro_f1": 0.9729088868173791
+    },
+    "acc_only": {
+      "weights": {
+        "stride-specialist": 1.0
+      },
+      "accuracy_by_subject": {
+        "1": 0.9668874172185431,
+        "2": 0.8994413407821229,
+        "3": 0.9836734693877551
+      },
+      "mean_subject_accuracy": 0.950000742462807,
+      "pooled_accuracy": 0.9479166666666666,
+      "macro_f1": 0.9394434867063928
+    },
+    "gyro_only": {
+      "weights": {
+        "stride-specialist": 1.0
+      },
+      "accuracy_by_subject": {
+        "1": 0.9293598233995585,
+        "2": 0.946927374301676,
+        "3": 0.8081632653061225
+      },
+      "mean_subject_accuracy": 0.8948168210024523,
+      "pooled_accuracy": 0.9071969696969697,
+      "macro_f1": 0.8930113644980291
+    }
+  },
+  "mode_candidates": {
+    "clean": [
+      {
+        "weights": {
+          "confidence-gait": 1.0
+        },
+        "accuracy_by_subject": {
+          "1": 0.977924944812362,
+          "2": 0.952513966480447,
+          "3": 1.0
+        },
+        "mean_subject_accuracy": 0.9768129704309363,
+        "pooled_accuracy": 0.9744318181818182,
+        "macro_f1": 0.9729088868173791
+      }
+    ],
+    "acc_only": [
+      {
+        "weights": {
+          "stride-specialist": 1.0
+        },
+        "accuracy_by_subject": {
+          "1": 0.9668874172185431,
+          "2": 0.8994413407821229,
+          "3": 0.9836734693877551
+        },
+        "mean_subject_accuracy": 0.950000742462807,
+        "pooled_accuracy": 0.9479166666666666,
+        "macro_f1": 0.9394434867063928
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.6666666666666666,
+          "phase-shifted-head": 0.33333333333333337
+        },
+        "accuracy_by_subject": {
+          "1": 0.9602649006622517,
+          "2": 0.8910614525139665,
+          "3": 0.9918367346938776
+        },
+        "mean_subject_accuracy": 0.9477210292900319,
+        "pooled_accuracy": 0.9441287878787878,
+        "macro_f1": 0.9345084825853883
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.6666666666666666,
+          "device-style": 0.33333333333333337
+        },
+        "accuracy_by_subject": {
+          "1": 0.9646799116997793,
+          "2": 0.8770949720670391,
+          "3": 0.9836734693877551
+        },
+        "mean_subject_accuracy": 0.9418161177181913,
+        "pooled_accuracy": 0.9393939393939394,
+        "macro_f1": 0.9324076812530394
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.5,
+          "device-style": 0.5
+        },
+        "accuracy_by_subject": {
+          "1": 0.9381898454746137,
+          "2": 0.8547486033519553,
+          "3": 0.9714285714285714
+        },
+        "mean_subject_accuracy": 0.9214556734183802,
+        "pooled_accuracy": 0.9176136363636364,
+        "macro_f1": 0.910014299565789
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.5,
+          "phase-shifted-head": 0.5
+        },
+        "accuracy_by_subject": {
+          "1": 0.9050772626931567,
+          "2": 0.8491620111731844,
+          "3": 0.9918367346938776
+        },
+        "mean_subject_accuracy": 0.9153586695200729,
+        "pooled_accuracy": 0.90625,
+        "macro_f1": 0.8934919181508066
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.3333333333333333,
+          "phase-shifted-head": 0.6666666666666667
+        },
+        "accuracy_by_subject": {
+          "1": 0.8741721854304636,
+          "2": 0.835195530726257,
+          "3": 0.9836734693877551
+        },
+        "mean_subject_accuracy": 0.8976803951814919,
+        "pooled_accuracy": 0.8863636363636364,
+        "macro_f1": 0.8710872351979635
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.3333333333333333,
+          "device-style": 0.6666666666666667
+        },
+        "accuracy_by_subject": {
+          "1": 0.9050772626931567,
+          "2": 0.8324022346368715,
+          "3": 0.9142857142857143
+        },
+        "mean_subject_accuracy": 0.8839217372052475,
+        "pooled_accuracy": 0.8825757575757576,
+        "macro_f1": 0.8725586336604204
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 1.0
+        },
+        "accuracy_by_subject": {
+          "1": 0.8410596026490066,
+          "2": 0.8240223463687151,
+          "3": 0.9755102040816327
+        },
+        "mean_subject_accuracy": 0.8801973843664515,
+        "pooled_accuracy": 0.8664772727272727,
+        "macro_f1": 0.8501848649392613
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 0.5,
+          "device-style": 0.5
+        },
+        "accuracy_by_subject": {
+          "1": 0.8432671081677704,
+          "2": 0.8268156424581006,
+          "3": 0.9673469387755103
+        },
+        "mean_subject_accuracy": 0.8791432298004604,
+        "pooled_accuracy": 0.8664772727272727,
+        "macro_f1": 0.8516522780280961
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 0.6666666666666666,
+          "device-style": 0.33333333333333337
+        },
+        "accuracy_by_subject": {
+          "1": 0.8454746136865342,
+          "2": 0.8184357541899442,
+          "3": 0.9714285714285714
+        },
+        "mean_subject_accuracy": 0.8784463131016832,
+        "pooled_accuracy": 0.865530303030303,
+        "macro_f1": 0.8496046666702766
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 0.3333333333333333,
+          "device-style": 0.6666666666666667
+        },
+        "accuracy_by_subject": {
+          "1": 0.8410596026490066,
+          "2": 0.8156424581005587,
+          "3": 0.9142857142857143
+        },
+        "mean_subject_accuracy": 0.8569959250117599,
+        "pooled_accuracy": 0.8494318181818182,
+        "macro_f1": 0.8339620113607641
+      },
+      {
+        "weights": {
+          "device-style": 1.0
+        },
+        "accuracy_by_subject": {
+          "1": 0.8278145695364238,
+          "2": 0.8100558659217877,
+          "3": 0.8244897959183674
+        },
+        "mean_subject_accuracy": 0.8207867437921931,
+        "pooled_accuracy": 0.8210227272727273,
+        "macro_f1": 0.8034593424953393
+      }
+    ],
+    "gyro_only": [
+      {
+        "weights": {
+          "stride-specialist": 1.0
+        },
+        "accuracy_by_subject": {
+          "1": 0.9293598233995585,
+          "2": 0.946927374301676,
+          "3": 0.8081632653061225
+        },
+        "mean_subject_accuracy": 0.8948168210024523,
+        "pooled_accuracy": 0.9071969696969697,
+        "macro_f1": 0.8930113644980291
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.6666666666666666,
+          "phase-shifted-head": 0.33333333333333337
+        },
+        "accuracy_by_subject": {
+          "1": 0.9448123620309051,
+          "2": 0.9329608938547486,
+          "3": 0.7836734693877551
+        },
+        "mean_subject_accuracy": 0.8871489084244696,
+        "pooled_accuracy": 0.9034090909090909,
+        "macro_f1": 0.88668118907411
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.5,
+          "phase-shifted-head": 0.5
+        },
+        "accuracy_by_subject": {
+          "1": 0.9448123620309051,
+          "2": 0.9245810055865922,
+          "3": 0.7795918367346939
+        },
+        "mean_subject_accuracy": 0.8829950681173971,
+        "pooled_accuracy": 0.8996212121212122,
+        "macro_f1": 0.8833435942642266
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.6666666666666666,
+          "device-style": 0.33333333333333337
+        },
+        "accuracy_by_subject": {
+          "1": 0.9448123620309051,
+          "2": 0.9357541899441341,
+          "3": 0.7673469387755102
+        },
+        "mean_subject_accuracy": 0.8826378302501832,
+        "pooled_accuracy": 0.9005681818181818,
+        "macro_f1": 0.8849174730100948
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.5,
+          "device-style": 0.5
+        },
+        "accuracy_by_subject": {
+          "1": 0.9470198675496688,
+          "2": 0.9329608938547486,
+          "3": 0.7673469387755102
+        },
+        "mean_subject_accuracy": 0.8824425667266426,
+        "pooled_accuracy": 0.9005681818181818,
+        "macro_f1": 0.8856807162219872
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 0.6666666666666666,
+          "device-style": 0.33333333333333337
+        },
+        "accuracy_by_subject": {
+          "1": 0.9492273730684326,
+          "2": 0.9217877094972067,
+          "3": 0.7673469387755102
+        },
+        "mean_subject_accuracy": 0.8794540071137166,
+        "pooled_accuracy": 0.8977272727272727,
+        "macro_f1": 0.8813284192484733
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 0.5,
+          "device-style": 0.5
+        },
+        "accuracy_by_subject": {
+          "1": 0.9492273730684326,
+          "2": 0.9273743016759777,
+          "3": 0.7591836734693878
+        },
+        "mean_subject_accuracy": 0.8785951160712661,
+        "pooled_accuracy": 0.8977272727272727,
+        "macro_f1": 0.8815477494244265
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.3333333333333333,
+          "phase-shifted-head": 0.6666666666666667
+        },
+        "accuracy_by_subject": {
+          "1": 0.9403973509933775,
+          "2": 0.9189944134078212,
+          "3": 0.7755102040816326
+        },
+        "mean_subject_accuracy": 0.8783006561609438,
+        "pooled_accuracy": 0.8948863636363636,
+        "macro_f1": 0.878161735380098
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 1.0
+        },
+        "accuracy_by_subject": {
+          "1": 0.9403973509933775,
+          "2": 0.9162011173184358,
+          "3": 0.7673469387755102
+        },
+        "mean_subject_accuracy": 0.8746484690291078,
+        "pooled_accuracy": 0.8920454545454546,
+        "macro_f1": 0.8745639940038105
+      },
+      {
+        "weights": {
+          "stride-specialist": 0.3333333333333333,
+          "device-style": 0.6666666666666667
+        },
+        "accuracy_by_subject": {
+          "1": 0.9426048565121413,
+          "2": 0.9301675977653632,
+          "3": 0.746938775510204
+        },
+        "mean_subject_accuracy": 0.8732370765959029,
+        "pooled_accuracy": 0.8929924242424242,
+        "macro_f1": 0.8764366981768287
+      },
+      {
+        "weights": {
+          "phase-shifted-head": 0.3333333333333333,
+          "device-style": 0.6666666666666667
+        },
+        "accuracy_by_subject": {
+          "1": 0.9403973509933775,
+          "2": 0.9273743016759777,
+          "3": 0.7346938775510204
+        },
+        "mean_subject_accuracy": 0.8674885100734585,
+        "pooled_accuracy": 0.8882575757575758,
+        "macro_f1": 0.8706298757174435
+      },
+      {
+        "weights": {
+          "device-style": 1.0
+        },
+        "accuracy_by_subject": {
+          "1": 0.9315673289183223,
+          "2": 0.9162011173184358,
+          "3": 0.7224489795918367
+        },
+        "mean_subject_accuracy": 0.856739141942865,
+        "pooled_accuracy": 0.8778409090909091,
+        "macro_f1": 0.8578857596782057
+      }
+    ]
+  }
+}

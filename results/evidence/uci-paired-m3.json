@@ -1,0 +1,149 @@
+{
+  "split": "test",
+  "data": {
+    "uci_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "uci_inner_sha256": "2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0",
+    "manifest_sha256": "5db47e8ee3951875230a3a73799c65dd8c34571eaffae616797dd4f20b44ae4c",
+    "preprocessing_sha256": "3df67cc25fd4b30d04b71698209bcb13f98ce2d6b2dc8a20a9635fd7f83c4b31"
+  },
+  "per_seed": {
+    "42": {
+      "clean_model_f1": {
+        "clean": 0.9243850026359471,
+        "acc_only": 0.7194182040790574,
+        "gyro_only": 0.3897605899776833,
+        "single_sensor_mean": 0.5545893970283704
+      },
+      "aug_model_f1": {
+        "clean": 0.9191888914227443,
+        "acc_only": 0.8634688003265509,
+        "gyro_only": 0.805680448858188,
+        "single_sensor_mean": 0.8345746245923695
+      },
+      "aug_minus_clean_pp": {
+        "clean": -0.5196111213202848,
+        "acc_only": 14.40505962474935,
+        "gyro_only": 41.59198588805047,
+        "single_sensor_mean": 27.998522756399915
+      },
+      "clean_training_drop_pp": {
+        "acc_only": 20.49667985568897,
+        "gyro_only": 53.46244126582638,
+        "single_sensor_mean": 36.979560560757676
+      },
+      "aug_training_drop_pp": {
+        "acc_only": 5.572009109619335,
+        "gyro_only": 11.350844256455627,
+        "single_sensor_mean": 8.461426683037477
+      }
+    },
+    "43": {
+      "clean_model_f1": {
+        "clean": 0.9195938953929481,
+        "acc_only": 0.5784270987645055,
+        "gyro_only": 0.18023338279185433,
+        "single_sensor_mean": 0.3793302407781799
+      },
+      "aug_model_f1": {
+        "clean": 0.9141132541249735,
+        "acc_only": 0.8921078968969344,
+        "gyro_only": 0.7872347369227454,
+        "single_sensor_mean": 0.8396713169098399
+      },
+      "aug_minus_clean_pp": {
+        "clean": -0.5480641267974651,
+        "acc_only": 31.36807981324289,
+        "gyro_only": 60.70013541308911,
+        "single_sensor_mean": 46.034107613166
+      },
+      "clean_training_drop_pp": {
+        "acc_only": 34.11667966284426,
+        "gyro_only": 73.93605126010938,
+        "single_sensor_mean": 54.02636546147682
+      },
+      "aug_training_drop_pp": {
+        "acc_only": 2.200535722803909,
+        "gyro_only": 12.68785172022281,
+        "single_sensor_mean": 7.44419372151336
+      }
+    },
+    "44": {
+      "clean_model_f1": {
+        "clean": 0.8954376465934645,
+        "acc_only": 0.6153105852636245,
+        "gyro_only": 0.4002543525761748,
+        "single_sensor_mean": 0.5077824689198996
+      },
+      "aug_model_f1": {
+        "clean": 0.9264244896336803,
+        "acc_only": 0.8826391256563392,
+        "gyro_only": 0.8138394953989782,
+        "single_sensor_mean": 0.8482393105276587
+      },
+      "aug_minus_clean_pp": {
+        "clean": 3.0986843040215817,
+        "acc_only": 26.73285403927147,
+        "gyro_only": 41.35851428228033,
+        "single_sensor_mean": 34.0456841607759
+      },
+      "clean_training_drop_pp": {
+        "acc_only": 28.012706132984,
+        "gyro_only": 49.51832940172897,
+        "single_sensor_mean": 38.765517767356485
+      },
+      "aug_training_drop_pp": {
+        "acc_only": 4.378536397734112,
+        "gyro_only": 11.258499423470214,
+        "single_sensor_mean": 7.8185179106021625
+      }
+    }
+  },
+  "summary": {
+    "aug_minus_clean_pp": {
+      "clean": {
+        "mean": 0.6770030186346107,
+        "sample_std": 2.097285764833989
+      },
+      "acc_only": {
+        "mean": 24.16866449242124,
+        "sample_std": 8.767400669693489
+      },
+      "gyro_only": {
+        "mean": 47.88354519447331,
+        "sample_std": 11.100106570281833
+      },
+      "single_sensor_mean": {
+        "mean": 36.026104843447264,
+        "sample_std": 9.17944060614082
+      }
+    },
+    "clean_training_drop_pp": {
+      "acc_only": {
+        "mean": 27.542021883839073,
+        "sample_std": 6.82218853693757
+      },
+      "gyro_only": {
+        "mean": 58.97227397588824,
+        "sample_std": 13.108202682212305
+      },
+      "single_sensor_mean": {
+        "mean": 43.25714792986366,
+        "sample_std": 9.369068548599362
+      }
+    },
+    "aug_training_drop_pp": {
+      "acc_only": {
+        "mean": 4.050360410052452,
+        "sample_std": 1.709527071639784
+      },
+      "gyro_only": {
+        "mean": 11.76573180004955,
+        "sample_std": 0.7999129655343947
+      },
+      "single_sensor_mean": {
+        "mean": 7.908046105051,
+        "sample_std": 0.514492174579685
+      }
+    }
+  }
+}

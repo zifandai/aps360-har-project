@@ -1,0 +1,4 @@
+# Preserve the exact bytes of the published experiment evidence.
+*.csv -text
+*.json -text
+

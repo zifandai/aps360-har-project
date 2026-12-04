@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4ed">
+  <title>iPhone Motion Capture · C192</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main class="capture-shell">
+    <header class="app-header">
+      <p class="product">APS360 <span>C192</span></p>
+      <h1>iPhone Motion Capture</h1>
+      <p class="intro">Record one activity and export a CSV for the C192 predictor.</p>
+    </header>
+
+    <section class="placement" aria-labelledby="placement-title">
+      <div class="phone-illustration" aria-hidden="true">
+        <span class="phone-arrow"></span>
+        <span class="phone-outline"></span>
+      </div>
+      <div>
+        <h2 id="placement-title">Fasten your iPhone at your waist</h2>
+        <p>Face the screen out. Rotate the phone counterclockwise from portrait so its right edge is on top. Keep the screen on and this page visible.</p>
+      </div>
+    </section>
+
+    <section class="capture-panel" data-phase="idle" aria-label="Capture controls">
+      <div class="capture-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="phase-label">Ready to capture</span>
+      </div>
+      <div class="dial" aria-hidden="true">
+        <div class="dial-face">
+          <span class="dial-value" id="dial-value">4.0</span>
+          <span class="dial-unit" id="dial-unit">sec to record</span>
+        </div>
+      </div>
+      <p class="status-message" id="status-message" role="status" aria-atomic="true">Recording starts after a 3-second countdown. Keep doing the same activity until recording ends.</p>
+      <button class="button button-primary" id="start-button" type="button" disabled>Start capture</button>
+      <section class="quality" id="quality" aria-labelledby="quality-title" hidden>
+        <h2 id="quality-title">Recording quality</h2>
+        <div><span>Raw sample rate</span><strong id="sample-rate"></strong></div>
+        <div><span>Longest gap</span><strong id="max-gap"></strong></div>
+      </section>
+      <noscript><p class="status-message">Enable JavaScript to use motion capture.</p></noscript>
+    </section>
+
+    <section class="export-panel" id="export-panel" aria-labelledby="export-title" hidden>
+      <h2 id="export-title">Last successful recording</h2>
+      <p class="export-filename" id="export-filename"></p>
+      <div class="file-actions">
+        <a class="button button-primary" id="download-link">Download CSV</a>
+        <button class="button button-secondary" id="share-button" type="button" hidden>Share file</button>
+      </div>
+      <p class="share-status" id="share-status" role="status"></p>
+      <h3>Continue on Windows</h3>
+      <ol class="transfer-steps">
+        <li>Find the downloaded CSV in <strong>Files</strong> on your iPhone.</li>
+        <li>Transfer it to Windows using iCloud Drive, LocalSend, or your usual file-sharing app.</li>
+        <li>Open C192, click <strong>Choose CSV</strong>, select <strong>Both sensors</strong>, and run the prediction.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
