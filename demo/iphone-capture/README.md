@@ -1,32 +1,33 @@
-# C192 iPhone 采集
+# C192 iPhone Motion Capture
 
-在 iPhone Safari 中采集加速度计和陀螺仪数据，生成可直接上传到 C192 的 CSV。静态页面可独立部署。采集数据只在手机浏览器中处理，下载和分享由用户触发。
+Record accelerometer and gyroscope data in iPhone Safari and export a CSV for the C192 predictor. This static capture page can be hosted on its own. The phone processes the sensor data in the browser. Downloading or sharing the CSV requires a user action.
 
-## iPhone → Windows
+## Capture on iPhone and predict on Windows
 
-1. 用 iPhone 的 Safari 打开 HTTPS 采集页，点「开始采集」并允许访问运动传感器。 [打开 iPhone 采集页](https://aps360-c192-iphone-capture.blushthrush9.chatgpt.site)
-2. 页面读到六轴数据后开始倒计时。把手机固定在腰侧，屏幕朝外，从屏幕正面看右侧长边朝上。保持页面在前台，连续做同一个动作，直到页面显示完成。检查、倒计时和录制期间均可点 **Cancel capture**。
-3. 下载 CSV 并从 iPhone 的「文件」中找到它。同一页面内，失败或取消重录后仍可下载上一次成功的 CSV。偶尔传输可放到 iCloud Drive 后在 Windows 浏览器下载，频繁传输可用同一局域网中的 LocalSend。 [Apple 下载说明](https://support.apple.com/en-us/102440) · [iCloud Drive](https://www.icloud.com/iclouddrive/) · [LocalSend](https://localsend.org/download)
-4. 在 Windows 启动 C192，点 **Choose CSV** 选择原文件，选 **Both sensors** 并运行预测。 [C192 使用说明](../../README.md#demo)
+1. Open the HTTPS capture page directly in iPhone Safari. Tap **Start capture** and allow motion-sensor access. [Open the capture page](https://aps360-c192-iphone-capture.blushthrush9.chatgpt.site)
+2. Fasten the iPhone at your waist with the screen facing out. From portrait, rotate it counterclockwise so its right edge is on top. The countdown starts once all six motion axes are available. Keep the page visible and continue the same activity until recording ends. Use **Cancel capture** during the sensor check, countdown, or recording.
+3. Tap **Download CSV**, then find the file in **Files** on the iPhone. A failed or cancelled retake leaves the last successful CSV available on the same page. Transfer the original file to Windows using iCloud Drive, LocalSend on the same network, or your usual file-sharing app. [Apple download instructions](https://support.apple.com/en-us/102440) · [iCloud Drive](https://www.icloud.com/iclouddrive/) · [LocalSend](https://localsend.org/download)
+4. Start C192 on Windows. Click **Choose CSV**, select the original file, choose **Both sensors**, and run the prediction. [C192 demo instructions](../../README.md#demo)
 
-## 本地预览和部署
+## Local preview and deployment
 
-在本目录运行下列命令。需要 Node.js 20 或以上版本，无需安装依赖。
+Run these commands from this directory with Node.js 20 or newer. The preview and tests use built-in Node.js modules.
 
-```powershell
+```sh
 node scripts/preview.mjs
 node --test tests/*.test.mjs
 ```
 
-Windows 预览地址为 `http://127.0.0.1:4173/`，用于检查界面。手机测试时，把 `dist/` 原样部署到支持 HTTPS 的静态站点，用 Safari 直接打开站点链接。静态托管应将 `.mjs` 作为 JavaScript 提供。Safari 的运动传感器权限需要安全上下文，Windows 本地回环地址只用于电脑预览。 [W3C 运动传感器规范](https://www.w3.org/TR/orientation-event/#devicemotion-event)
+Open `http://127.0.0.1:4173/` to preview the interface on the computer. To test motion capture on an iPhone, deploy the contents of `dist/` to an HTTPS static host that serves `.mjs` files as JavaScript. Open the hosted page directly in Safari so it can request sensor access in a secure context. [W3C motion-event specification](https://www.w3.org/TR/orientation-event/#devicemotion-event)
 
-## 数据处理
+## Signal processing
 
-- 保留运动事件时间戳，检查六轴、时间覆盖、有效帧率和帧间缺口，按 20 ms 间隔重采样。录制约 4 秒，在连续数据上滤波后从中间取 128 点。初始阈值为有效覆盖至少 3.8 秒、平均事件频率至少 45 Hz、最长间隔不超过 60 ms。
-- 使用三点中值滤波和三阶 20 Hz Butterworth 低通，参照 UCI HAR 的原始数据协议。三点中值滤波在端点复制边界值，低通滤波以首个中值初始化为稳态。 [信号模块](dist/signal.mjs) · [UCI HAR 原始论文](https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf)
-- 加速度保留重力，以 `g` 导出。初始映射把 iPhone WebKit/Core Motion 加速度的三个符号反转，匹配训练设备的 Android 加速度方向。角速度用 WebKit 的 X/Y/Z 轴序并转为 `rad/s`。佩戴朝向的初始参考为 UCI HAR 站立信号的主重力分量 `+X`。 [WebKit iOS 实现](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/ios/WebCoreMotionManager.mm#L212-L227) · [Android 运动传感器单位与方向](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-accel)
-- CSV 包含固定表头和 128 行、每行 6 个数值。时间戳只用于处理。C192 在预测时应用训练集统计量。 [现有 CSV 模板](../../aps360_har/web/template.csv)
+- The page records roughly four seconds of six-axis motion events and uses their timestamps to check coverage, event rate, and gaps. A recording needs at least 3.8 seconds of coverage, a mean event rate of at least 45 Hz, and gaps no longer than 60 ms. The pipeline resamples at 20 ms intervals, filters the continuous signal, and takes the middle 128 samples.
+- Following the UCI HAR acquisition protocol, the pipeline applies a three-point median filter and a third-order 20 Hz Butterworth low-pass filter. The median filter repeats boundary samples at the endpoints. The low-pass filter starts at the steady state of the first median-filtered value. [Signal processing code](dist/signal.mjs) · [UCI HAR paper](https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf)
+- Acceleration includes gravity and is exported in `g`. The initial mapping flips the three acceleration signs from iPhone WebKit/Core Motion to align with the Android convention used for training. Angular velocity follows WebKit's X/Y/Z order and is converted to `rad/s`. The placement instruction uses the dominant `+X` gravity component of standing windows in UCI HAR as a reference. [WebKit iOS implementation](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/ios/WebCoreMotionManager.mm#L212-L227) · [Android sensor axes and units](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-accel)
+- Each CSV has a fixed header followed by 128 rows of six readings. The timestamps are used during processing. C192 applies its training-set normalization during inference. [CSV template](../../aps360_har/web/template.csv)
 
-## 真机验收
+## Check on an iPhone
 
-自动化测试使用模拟传感器数据。首次用目标 iPhone 测试时，记录型号、iOS 版本、采样率与最大帧间隔。先做六面静置和逐轴旋转，核对约 `1 g`、接近 `0 rad/s` 的静置角速度、轴序和符号。再将腰侧站立与步行的真机 CSV 原样传到 Windows，确认 C192 能返回预测，并记录预测与真实动作是否一致。
+The automated tests use simulated sensor readings. On a new iPhone, record its model, iOS version, event rate, and longest gap. Rest the phone on each of its six faces and rotate it around each axis to check for about `1 g` of total acceleration at rest, angular velocity near `0 rad/s` at rest, and the expected axis order and signs. Then capture standing and walking at waist level and transfer the original CSV files to Windows. Check that C192 produces a prediction and record whether it matches each activity.
+

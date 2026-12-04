@@ -1,92 +1,92 @@
-# APS360 Final Report 写作指南
+# APS360 Final Report Writing Guide
 
-**作者 Zifan Dai**
+**Author** Zifan Dai
 
-**拟用报告标题** *Robust Smartphone Activity Recognition with a Compact CNN–Transformer*
+**Proposed report title** *Robust Smartphone Activity Recognition with a Compact CNN–Transformer*
 
-**结果截至** 2026 年 12 月 3 日
+**Results through** December 3, 2026
 
-正文用英文，围绕三个问题展开。整路传感器缺失训练能否提高单传感器识别表现？冻结模型遇到新的采集协议时有哪些失误？用少量目标域标注适配后，哪些误差得到改善？文中用同一名称指代同一模型和权重。 [项目与运行说明](../README.md) · [评估结果与证据](../results/README.md)
+Organize the English report around three questions. Does training with an entire sensor stream masked improve single-sensor recognition? What errors does the frozen model make under a new collection protocol? Which errors improve after adaptation with a small amount of labeled target-domain data? Use consistent names for model architectures and checkpoints throughout. [Project and demo instructions](../README.md) · [Results and evidence](../results/README.md)
 
-## 提交与四页安排
+## Submission and four-page plan
 
-按课程 LaTeX 模板编写，提交 PDF。正文最多四页，图表计入正文，参考文献页数不限。正文五页扣 20%，超过五页得 0%。在 Quercus 的 Final Deliverable 截止前提交，时间以 Quercus 为准。截止前可重新提交，迟交 24 小时以内扣 20%，超过 24 小时不收。正式提交使用课程要求的标题信息。
+Use the course LaTeX template and submit a PDF. The main text has a four-page limit, including figures and tables. References may extend beyond those pages. A five-page main text incurs a 20% deduction, and a main text longer than five pages receives zero credit. Submit before the Final Deliverable deadline on Quercus, which records the official submission time. You can resubmit before the deadline. Submissions up to 24 hours late incur a separate 20% deduction, and submissions more than 24 hours late are ineligible. Include the title information required by the course.
 
-| 页 | 写什么 |
+| Page | Content |
 | --- | --- |
-| 1 | 动机与可检验目标、五项相关工作、总体结构图。 |
-| 2 | 数据统计与带标签的输入例子、预处理、模型和训练、可复现的 MLP 基线。 |
-| 3 | UCI 配对比较、冻结模型对新数据的评估、目标域适配留出结果。 |
-| 4 | 典型预测、误差与局限、项目难度、伦理和后续验证。 |
-| 正文之后 | References。正文引用每项使用的数据、方法和外部代码。 |
+| 1 | Motivation, testable objectives, five related works, and a model overview figure. |
+| 2 | Data statistics, a labeled input example, preprocessing, model design and training, and a reproducible MLP baseline. |
+| 3 | Paired UCI comparisons, evaluation of the frozen model on new data, and held-out results after target-domain adaptation. |
+| 4 | Representative predictions, error analysis, limitations, project difficulty, ethics, and follow-up evaluation. |
+| After the main text | References. Cite every dataset, method, and external code source used in the report. |
 
-## Rubric 对照（13 项，共 60 分）
+## Rubric checklist (13 criteria, 60 points)
 
-| 评分项 | 分值 | 正式报告中的证据 |
+| Criterion | Points | Evidence to include |
 | --- | ---: | --- |
-| Introduction | 2 | 明确手机六类活动识别的用途和目标，解释从时序信号学习局部与跨时间模式的价值。 |
-| Illustration / Figure | 2 | 用一张可扫读的图展示六轴信号、可用性掩码、CNN–Transformer 和六类输出。 |
-| Background & Related Work | 2 | 简述至少五项相关工作，将数据、时序建模、模态缺失与跨域识别放进项目背景。 |
-| Data Processing | 4 | 写清数据来源、可复现的清洗和格式转换、受试者隔离、统计及真实输入例子。 |
-| Architecture | 4 | 给出报告中主要网络的层、尺寸、激活、训练和选权重规则，说明适配组件如何接入。 |
-| Baseline Model | 4 | 描述简单 MLP 的输入、网络和训练选择，并用对照结果展示其作用。 |
-| Quantitative Results | 4 | 定义指标，报告三种传感器模式、配对差和波动，标清模型、样本和比较边界。 |
-| Qualitative Results | 4 | 展示实际输出、样本选择方法及原因，用成功和失败案例解释总体指标。 |
-| Evaluate Model on New Data | 10 | 用首次冻结 USC-HAD 评估说明未参与调参的新样本、权重锁定顺序和实际表现是否符合预期。 |
-| Discussion | 8 | 解释训练干预的效果、迁移落差、意外结果、局限和项目学到的东西。 |
-| Ethical Considerations | 2 | 讨论具体的不当用途、数据与模型局限，以及实际可行的缓解方式。 |
-| Project Difficulty / Quality | 6 | 说明超出课程实验的设计和验证工作，解释观察到的表现及任务难度。 |
-| Structure, Grammar & Mechanics | 8 | 用课程 LaTeX，英文清晰简洁，正文逐一引用图表和文献，统一命名、单位与指标。 |
+| Introduction | 2 | Define the six-class smartphone activity recognition task and its practical use. Explain why learning local and longer-range temporal patterns is appropriate. |
+| Illustration / Figure | 2 | Show the six signal channels, availability mask, CNN–Transformer, and six-class output in a legible overview. |
+| Background & Related Work | 2 | Discuss at least five related works and connect them to this project's data, temporal modeling, missing modalities, and cross-domain evaluation. |
+| Data Processing | 4 | Document data sources, reproducible cleaning and formatting, participant-disjoint splits, statistics, and a real input example. |
+| Architecture | 4 | Specify layers, dimensions, activations, training settings, and checkpoint selection for the main reported models. Explain how the adaptation components are connected. |
+| Baseline Model | 4 | Describe the simple MLP's inputs, architecture, and training. Include comparable results that show what the baseline establishes. |
+| Quantitative Results | 4 | Define the metrics and report all three sensor modes, paired differences, and variability. Identify the model, sample, and scope of each comparison. |
+| Qualitative Results | 4 | Show actual outputs. Explain how and why the examples were selected, and relate correct and incorrect predictions to the aggregate results. |
+| Evaluate Model on New Data | 10 | Document when the model was frozen, which new USC-HAD samples had no role in tuning, and whether performance met expectations. |
+| Discussion | 8 | Interpret the training intervention, cross-domain performance drop, unexpected results, limitations, and lessons learned. |
+| Ethical Considerations | 2 | Give a concrete example of potential misuse. Discuss the relevant data and model limitations and practical mitigations. |
+| Project Difficulty / Quality | 6 | Describe design and validation work beyond the course labs. Explain the difficulty of the task in light of the observed performance. |
+| Structure, Grammar & Mechanics | 8 | Use the course LaTeX template, write concise English, cite all figures, tables, and references in the text, and keep names, units, and metrics consistent. |
 
-## 第 1 页 · 问题、相关工作与总体图
+## Page 1 — Research questions, related work, and overview figure
 
-应用场景可用运动记录中一条传感器流不可用来说明。定义输入为 2.56 秒 IMU 窗口，输出为平地走、上楼、下楼、坐、站、躺。CNN 学习短时运动模式，self-attention 汇集窗口内较远时刻的信息。原 proposal 的同协议目标是双传感器 macro-F1 至少 90%，两种单传感器 macro-F1 平均至少 75%。
+Motivate the task with an activity log in which one IMU stream is unavailable. The system maps a 2.56-second window to one of six activities (walking on level ground, walking upstairs, walking downstairs, sitting, standing, or lying down). The CNN learns short-term motion patterns, while self-attention combines information from different parts of the window. The original proposal targets at least 90% macro-F1 with both sensors and at least 75% mean macro-F1 across the two single-sensor modes under the UCI protocol.
 
-正文至少给以下五项工作各一句，说明它们怎样对应本项目。
+Discuss at least five relevant works in the body of the report. Give each one a sentence connecting it to a specific design or evaluation choice.
 
-1. Anguita 等给出 UCI HAR 的六类动作、腰部手机采集协议与传统基准。 [Anguita et al., 2013](https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf)
-2. DeepConvLSTM 将卷积和循环层用于可穿戴活动时序，可用于引入 CNN–GRU 对照。 [Ordóñez & Roggen, 2016](https://doi.org/10.3390/s16010115)
-3. ModDrop 在训练时丢弃模态，启发按整条传感器流遮蔽的训练对照。 [Neverova et al., 2016](https://doi.org/10.1109/TPAMI.2015.2461544)
-4. EmbraceNet 通过融合架构处理缺失模态，为掩码训练提供融合方法方面的背景。 [Choi & Lee, 2019](https://doi.org/10.1016/j.inffus.2019.02.010)
-5. HART 和 MobileHART 研究设备与环境异质性，为跨采集协议的评估提供背景。 [Ek et al., 2023](https://doi.org/10.1007/s00779-023-01776-3)
+1. Anguita et al. define the UCI HAR six-class task and its waist-mounted smartphone protocol and provide a conventional baseline. [Anguita et al., 2013](https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf)
+2. DeepConvLSTM combines convolutions and recurrent layers for wearable activity recognition, motivating the CNN–GRU comparator. [Ordóñez & Roggen, 2016](https://doi.org/10.3390/s16010115)
+3. ModDrop drops modalities during training, motivating the experiment that masks entire sensor streams. [Neverova et al., 2016](https://doi.org/10.1109/TPAMI.2015.2461544)
+4. EmbraceNet addresses missing modalities through its fusion architecture and provides context for the availability mask and training strategy. [Choi & Lee, 2019](https://doi.org/10.1016/j.inffus.2019.02.010)
+5. HART and MobileHART study device and environmental heterogeneity, providing context for evaluation under a different collection protocol. [Ek et al., 2023](https://doi.org/10.1007/s00779-023-01776-3)
 
-总体图标注 `6×128 → 8×128 → 32×192 → 6` 及三种可用性掩码。图注说明训练时的三视图和推理时的输入选择。若画适配路线，在六类输出后加小图，标出步态组件只重分配三个步态类别的概率。 [Transformer 原论文](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)
+Label the dimensions `6×128 → 8×128 → 32×192 → 6` and show the three availability masks. Use the caption to explain the three training views and how the available sensors determine the input at inference. If including the adaptation route, add a small branch after the six-class output to show that the gait component redistributes probability among the three gait classes. [Original Transformer paper](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)
 
-## 第 2 页 · 数据、训练与基线
+## Page 2 — Data, training, and baseline
 
-- **UCI HAR。** 数据为 30 名受试者的 50 Hz 手机 IMU，原窗口 128 点、50% 重叠。核验两层数据归档、维度、数值、标签范围及重复窗口，再按官方行对齐三轴总加速度、三轴角速度、标签和受试者。训练及验证由官方训练受试者划分，留出 5、15、21、29 作验证。训练、验证、测试分别为 17 / 4 / 9 人及 5,970 / 1,382 / 2,947 窗。逐轴使用训练集均值与总体标准差，标准化后将缺失流置零，加入 `[1,1]`、`[1,0]` 或 `[0,1]`。输入例子可绘制受试者 1 的官方训练文件零基行 150，真实活动为上楼。标注轴、时间、标准化数值与标签。 [UCI HAR 数据](https://doi.org/10.24432/C54S4K)
-- **USC-HAD。** 保留右前髋 MotionNode 的 XYZ 顺序，将 sleeping or lying in bed 映射到躺卧类别。原信号为 100 Hz，经三点中值和三阶 20 Hz 因果低通后降至 50 Hz。每试次两端各裁 1 秒，取 128 点无重叠窗口。用 g 与 rad/s，并应用冻结的 UCI 标准化。完整零样本评估涵盖 14 人、420 试次、5,911 窗。 [USC-HAD 数据与论文](https://sipi.usc.edu/had/)
-- **冻结 C192。** 广播掩码后两层 ReLU Conv1d 为 8→64→192，每层 kernel 5、stride 2、padding 2。用正弦位置编码、3 个 pre-norm Transformer 层、4 heads、FFN 768、dropout 0.1，再经时间平均池化和 192→96→6 分类头，隐藏层 ReLU、dropout 0.3。模型有 1,417,958 个参数。发布权重为 seed 42，cross-entropy、Adam、学习率 0.001、权重衰减 0.0001、batch 64，固定 60 轮、16,800 次更新，取末轮，训练三种视图等比例。
-- **原 M3 配对与 M0 基线。** 原 M3（B0）卷积宽度为 32→96，2 个 encoder 层、4 heads、FFN 192，分类头 96→32→6。在种子 42、43、44 内匹配 clean/aug 的初始化、训练顺序与更新数。clean 每窗用三个完整视图，aug 每窗用一个完整和两个单传感器视图。M0 将信号和掩码展平为 770 维，使用 770→128→64→6 MLP、ReLU 与隐藏层 dropout 0.3。用 Adam 同学习率、权重衰减与 batch，训练上限 60 轮、patience 8，按验证集三模式平均 macro-F1 选权重。
-- **目标域适配。** 用一句交代从 UCI 验证选出的 C192 权重出发，以 USC-HAD 开发受试者做站立旋转和微调。说明 UCI 训练回放与来自 RealWorld 腰部、MotionSense 前袋、PAMAP2 胸部的辅助数据。双传感器验收路线还平均两个跨数据集步态头，根据置信度混合三类步态的相对概率。写明实际使用的版本与模式路线。 [RealWorld HAR](https://www.uni-mannheim.de/dws/research/projects/activity-recognition/dataset/dataset-realworld/) · [MotionSense](https://github.com/mmalekzadeh/motion-sense#citation) · [PAMAP2](https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring) · [结果与配置索引](../results/README.md)
+- **UCI HAR.** The dataset contains 50 Hz smartphone IMU recordings from 30 participants. Its original 128-sample windows overlap by 50%. Describe verification of both layers of the data archive, dimensions, numeric values, label ranges, and duplicate windows. Align triaxial total acceleration, triaxial angular velocity, labels, and participant IDs by official row. Reserve participants 5, 15, 21, and 29 from the official training split for validation. The training, validation, and test splits have 17, 4, and 9 participants and 5,970, 1,382, and 2,947 windows, respectively. Standardize each axis with the training mean and population standard deviation, then zero any missing stream and append `[1,1]`, `[1,0]`, or `[0,1]`. For a labeled example, plot zero-based row 150 of the official training files, an upstairs window from participant 1. Label the sensor axes, time, standardized values, and activity. [UCI HAR dataset](https://doi.org/10.24432/C54S4K)
+- **USC-HAD.** Preserve the native XYZ order of the right-front-hip MotionNode and map sleeping or lying in bed to lying down. Apply a three-point median filter and a third-order causal 20 Hz low-pass filter to the 100 Hz recordings before downsampling to 50 Hz. Trim one second from each end of each trial and extract non-overlapping 128-sample windows. Use g and rad/s, then apply the frozen UCI standardization. The full zero-shot evaluation covers 14 participants, 420 trials, and 5,911 windows. [USC-HAD dataset and publication](https://sipi.usc.edu/had/)
+- **Frozen C192.** Broadcast the mask over time. Use two ReLU Conv1d layers with channels 8→64→192, kernel size 5, stride 2, and padding 2. Add sinusoidal positional encodings, three pre-norm Transformer layers with four heads, FFN width 768, and dropout 0.1. Follow temporal mean pooling with a 192→96→6 classifier with ReLU and hidden-layer dropout 0.3. The model has 1,417,958 trainable parameters. The released checkpoint uses seed 42, cross-entropy, Adam, learning rate 0.001, weight decay 0.0001, and batch size 64. Training uses equal proportions of the three sensor views and retains the final epoch after 60 epochs and 16,800 updates.
+- **Original M3 pair and M0 baseline.** The original M3 (B0) has convolutional widths 32→96, two encoder layers, four heads, FFN width 192, and a 96→32→6 classifier. Within each seed (42, 43, and 44), match the clean and augmented runs on initialization, training order, and update count. Clean training uses three full-input views per window. Augmented training uses one full-input view and two single-sensor views. M0 flattens the signal and mask to 770 inputs and uses a 770→128→64→6 MLP with ReLU and hidden-layer dropout 0.3. It uses Adam with the same learning rate, weight decay, and batch size, with a 60-epoch cap and patience of eight epochs. Select the checkpoint by mean validation macro-F1 across the three modes.
+- **Target-domain adaptation.** Identify the starting C192 checkpoint selected on UCI validation and describe how the USC-HAD development participants were used for standing-based rotation calibration and fine-tuning. Describe UCI training replay and the auxiliary sources from RealWorld waist, MotionSense front-pocket, and PAMAP2 chest recordings. The final dual-sensor route averages two cross-dataset gait heads and uses confidence-weighted mixing to adjust the relative probabilities of the three gait classes. Identify the model versions and route used for each sensor mode. [RealWorld HAR](https://www.uni-mannheim.de/dws/research/projects/activity-recognition/dataset/dataset-realworld/) · [MotionSense](https://github.com/mmalekzadeh/motion-sense#citation) · [PAMAP2](https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring) · [Results and configuration index](../results/README.md)
 
-## 第 3 页 · 定量结果与新数据
+## Page 3 — Quantitative results and evaluation on new data
 
-用三张紧凑表，或一张表分三段，分别注明数据、权重和单位。Macro-F1 对六类 F1 等权平均，单传感器指标再等权平均两种单路 macro-F1。Accuracy 为正确窗口数除以总窗口数。百分点差从原始精度计算。三种子的样本 SD 用于描述训练波动，按受试者重采样的区间用于描述新受试者波动。
+Use three compact tables or one table with three blocks. Identify the dataset, checkpoint, and units for each block. Macro-F1 weights the six classes equally. Mean single-sensor macro-F1 weights the accelerometer-only and gyroscope-only scores equally. Accuracy is the number of correct windows divided by the total number of windows. Calculate percentage-point differences before rounding. Use the sample standard deviation across seeds to describe training variability and participant-level bootstrap intervals to describe variability across participants.
 
-- **UCI 缺失训练对照。** 在同一 9 人、2,947 窗的官方测试集列出 M0、M3-clean、M3-aug 的三模式 macro-F1，并按版面取舍 M1 CNN、M2 CNN–GRU。原 M3 单传感器平均从 48.06% 提高到 84.08%，配对变化为 **+36.03 ± 9.18 pp**。双传感器变化为 +0.68 ± 2.10 pp，方向随 seed 波动。该干预结论来自原 M3。
-- **冻结 C192 的新数据证据。** 在外部评分前固定权重、标准化、轴序和标签映射。USC-HAD 完整样本未参与该模型训练或调参。UCI 测试受试者与训练和验证划分互不重叠，官方测试此前已用于原 M3 对照。双传感器 macro-F1 从同协议 UCI 的 **91.03%** 到完整 USC-HAD 的 **63.06%**，相差 −27.97 pp。外部 95% 受试者重采样区间为 53.93%–72.30%。按实际表现讨论跨设备泛化与预期。
-- **USC-HAD 适配留出结果。** 受试者 1–3 的 1,056 窗用于逐人留出开发和选型。每轮锁定方案后评分受试者 4–14 的 4,855 窗，该留出集已用于多轮研发。最新组合双传感器为 **90.90% accuracy / 89.88% macro-F1**（4,413 个正确窗）。同时报告加速度计和陀螺仪的验收数值，并注明更早的加速度计最高观察准确率 77.82% 来自另一权重。合并窗口准确率达到该轮 90% 目标，11 人中 7 人达到 90%。Windows 演示使用冻结 C192 权重。 [各模式数字及来源](../results/README.md)
+- **Paired UCI sensor-masking experiment.** Report three-mode macro-F1 for M0, M3-clean, and M3-aug on the same official test set of 9 participants and 2,947 windows. Include M1 CNN and M2 CNN–GRU if space permits. Mean single-sensor macro-F1 for the original M3 rose from 48.06% to 84.08%, for a paired difference of **+36.03 ± 9.18 pp**. With both sensors, the paired difference was +0.68 ± 2.10 pp, with the direction varying across seeds. Attribute the intervention result to the original M3.
+- **Frozen C192 on new data.** Document that the weights, standardization, axis order, and label mapping were fixed before external scoring. The full USC-HAD sample had no role in training or tuning that checkpoint. The official UCI test participants are disjoint from the training and validation participants, and the test split was used previously for the original M3 comparisons. With both sensors, macro-F1 dropped from **91.03%** on UCI to **63.06%** on the full USC-HAD sample, a difference of −27.97 pp. The participant-bootstrap 95% interval on USC-HAD is 53.93%–72.30%. Discuss whether the observed performance met expectations for cross-device generalization.
+- **USC-HAD held-out adaptation results.** Use the 1,056 windows from participants 1–3 for leave-one-participant-out development and model selection. In each round, lock the configuration before scoring the 4,855 windows from participants 4–14. This fixed holdout was used across multiple development rounds. The final dual-sensor combination achieved **90.90% accuracy and 89.88% macro-F1** (4,413 correct windows). Include the accelerometer-only and gyroscope-only results, and identify the separate earlier checkpoint that yielded the highest observed accelerometer-only accuracy of 77.82%. The pooled window accuracy reached the 90% development target, and 7 of 11 participants reached 90% individually. The Windows demo uses the frozen C192 checkpoint. [All modes and sources](../results/README.md)
 
-## 第 4 页 · 实例、讨论与伦理
+## Page 4 — Prediction examples, discussion, and ethics
 
-定性示例可先按汇总混淆定义三个类别，再按受试者、试次文件、起始采样点排序，取每类首条满足条件的双传感器窗口。按受试者、文件与起点在两套预测记录中配对。以下三个例子均为 USC-HAD 受试者 4、原始 100 Hz 起点 100。
+Define three cases based on aggregate confusion patterns. Sort the paired dual-sensor predictions by participant, trial file, and starting sample, and take the first qualifying row for each case. Match the two sets of predictions on those same identifiers. All three examples below are from USC-HAD participant 4 and start at sample 100 of the original 100 Hz recording.
 
-| 真实活动与试次 | 冻结 C192 | 最终适配组合 |
+| True activity and trial | Frozen C192 | Final adapted combination |
 | --- | --- | --- |
-| 坐，`a8t1.mat` | 坐 | 坐 |
-| 平地走，`a1t1.mat` | 下楼 | 平地走 |
-| 站，`a9t1.mat` | 坐 | 坐 |
+| Sitting, `a8t1.mat` | Sitting | Sitting |
+| Walking on level ground, `a1t1.mat` | Walking downstairs | Walking on level ground |
+| Standing, `a9t1.mat` | Sitting | Sitting |
 
-联系总体错误，完整零样本结果中 1,395 个平地走窗口有 1,086 个判成下楼。适配留出集上，平地走召回 85.87%，站立召回 70.10%。图注注明样本范围。iPhone 试采可作为原型流程与高分误判的实例，明确它的试验规模。 [预测与原型证据](../results/README.md)
+Relate these examples to the aggregate errors. In the full zero-shot evaluation, the model labeled 1,086 of 1,395 level-walking windows as downstairs. On the adaptation holdout, recall was 85.87% for level walking and 70.10% for standing. Label the evaluation sample in each caption. An iPhone pilot recording can illustrate the demo workflow and a high-scoring error. State the size of the pilot when describing it. [Prediction and prototype evidence](../results/README.md)
 
-讨论时解释整路遮蔽如何改善原 M3 单路结果、为何设备和佩戴差异会影响冻结 C192，以及适配对步态与静态动作的收益为何不同。多项采集条件同时变动，按证据提出可能原因。说明受试者隔离、匹配的训练干预、传感器单位与朝向对齐、分模式步态融合如何超出课堂实验。未来先锁定适配配方，再对一批新受试者或新设备做一次性盲评。
+Explain how whole-stream masking improved original M3 performance with one sensor, how device and placement differences may affect frozen C192, and why adaptation may help gait and stationary activities differently. Several collection conditions changed together, so frame each possible cause according to the available evidence. Explain how participant-disjoint evaluation, matched training interventions, alignment of sensor units and orientation, and sensor-specific gait fusion extend beyond the course labs. For follow-up evaluation, freeze the adaptation procedure and run a one-time blind evaluation with new participants or devices.
 
-伦理可举雇主据 IMU 推断员工休息时间的例子。错误预测和有限的人群覆盖会使这种判断不公平。报告应交代固定佩戴位置、不同活动能力和未校准分数的限制。原型以自愿教学试用为范围，离线处理并由用户控制 CSV 分享。 [演示使用边界](../README.md)
+An employer could use IMU predictions to infer when employees take breaks. Misclassifications and limited population coverage could lead to unfair decisions. Discuss the fixed wearing position, differences in mobility, and uncalibrated model scores. The prototype supports voluntary educational use, with offline processing and user-controlled CSV sharing. [Demo scope and usage](../README.md)
 
-## 成稿核对
+## Final checks
 
-- [ ] 正文覆盖 13 个评分项，有五篇相关工作的实质性讨论、真实输入与输出示例。
-- [ ] 每张表标明模型、指标、受试者及窗口数，解释置信区间或种子波动的来源。
-- [ ] 新数据一节先交代首次冻结、完整 USC-HAD 结果及迁移落差，再报告反复使用的适配留出集。
-- [ ] 参考文献包含实际数据、方法和外部代码。编译后检查四页正文、编号、单位、链接与图表可读性，再核验 Quercus 最终 PDF。
+- [ ] Cover all 13 rubric criteria. Discuss five relevant works and include real examples of both model inputs and outputs.
+- [ ] Label the model, metric, participant count, and window count in every results table. Explain what each interval or seed-based variability measure represents.
+- [ ] Present the initial frozen USC-HAD evaluation and transfer drop before discussing the repeatedly scored adaptation holdout.
+- [ ] Cite the datasets, methods, and external code used. After compilation, check the four-page limit, numbering, units, links, and figure legibility. Verify the final PDF in Quercus.

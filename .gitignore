@@ -28,6 +28,15 @@ __pycache__/
 *.pth
 *.ckpt
 
+# Local Chinese working documents
+/document’/
+/docs/local-notes/
+*_中文*.md
+*_中文*.md.snapshot
+project_选题与跟进.md
+project_选题与跟进.md.snapshot
+Final_Report_写作指南.md
+
 # Generated LaTeX files; keep the existing proposal PDF
 *.aux
 *.log
