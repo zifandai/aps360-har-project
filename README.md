@@ -4,7 +4,7 @@
 
 A mask-aware CNN–Transformer recognizes six activities from a 2.56-second inertial window, with both sensors or with either the accelerometer or gyroscope alone. The project tests whole-sensor dropout on UCI HAR, measures how the frozen model transfers to USC-HAD, and evaluates adaptation using a small labeled target cohort.
 
-[Results and evidence](results/README.md) · [Reproduce the experiments](docs/REPRODUCIBILITY.md) · [Final report writing guide](docs/FINAL_REPORT_GUIDE.md) · [Try the demo](#demo)
+[Final report (PDF)](docs/FINAL_REPORT.pdf) · [Results and evidence](results/README.md) · [Reproduce the experiments](docs/REPRODUCIBILITY.md) · [Final report writing guide](docs/FINAL_REPORT_GUIDE.md) · [Try the demo](#demo)
 
 ![Evaluation overview. Frozen C192 full-sensor macro-F1 was 91.03% on UCI HAR and 63.06% on the full USC-HAD zero-shot evaluation. Adaptation reached 90.90% window accuracy on a separate, fixed 11-subject USC-HAD development holdout.](project_assets/final-evaluation.png)
 
@@ -22,8 +22,11 @@ A single C192 checkpoint (`aug`, seed 42, `m3-structure-v2`) ran on both dataset
 | --- | ---: | ---: | ---: | ---: |
 | UCI HAR official test | 9 / 2,947 | **91.03%** | 86.69% | 78.13% |
 | USC-HAD zero-shot | 14 / 5,911 | **63.06%** | 56.08% | 49.08% |
+| RealWorld HAR zero-shot | 2 / 1,246 | **68.52%** | 51.64% | 53.90% |
 
 *Macro-F1 across the six classes. Sensor modes use the same windows within each row.*
+
+The RealWorld check used two participants absent from prior training and replay. The [locked follow-up checks](results/README.md#locked-follow-up-checks) also evaluate new circular-walking trials in USC-HAD.
 
 ### What improves after adaptation?
 

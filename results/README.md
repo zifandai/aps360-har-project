@@ -54,6 +54,34 @@ The progression below uses the same 4,855 held-out windows throughout. The first
 | Cross-dataset gait training | 4,294 | 88.44% | 87.66% |
 | Confidence-weighted gait routing | 4,413 | 90.90% | 89.88% |
 
+## Locked follow-up checks
+
+The December 4 evaluations fixed the model artifacts, sample sets, preprocessing, and interpretation before scoring. Both use all six model outputs. [Final report](../docs/FINAL_REPORT.pdf)
+
+### Frozen C192 on two new RealWorld participants
+
+The same release model used in the UCI and USC-HAD checks scored RealWorld HAR waist recordings from participants 14 and 15. The recorded source and replay manifests excluded both. For each paired session, the pipeline trimmed five seconds per edge, interpolated both streams to a 50 Hz grid, applied median and 20 Hz low-pass filters, and cut non-overlapping 128-sample windows. Windows crossing interpolation gaps longer than 100 ms were excluded. This retained 1,246 of 2,781 windows across all six classes. The pooled results describe this two-person cohort.
+
+| Input | Accuracy | Macro-F1 |
+| --- | ---: | ---: |
+| Both sensors | 68.70% | 68.52% |
+| Accelerometer only | 56.66% | 51.64% |
+| Gyroscope only | 53.21% | 53.90% |
+
+Mean single-sensor macro-F1 was **52.77%**. The check fell below the original transfer reference values of 90% dual-sensor and 75% mean single-sensor macro-F1. Individual dual-sensor macro-F1 was 59.55% and 75.02%. [Dataset](https://www.uni-mannheim.de/dws/research/projects/activity-recognition/dataset/dataset-realworld/) · [Window preparation](../scripts/evaluate_frozen_realworld.py)
+
+### Adapted routes on previously unused circular-walking trials
+
+The December 3 adapted routes scored 110 previously unused trials from the same 11 USC-HAD holdout participants. The two activities are counterclockwise and clockwise walking in the source labels. A prediction of walking counted as a hit. The dual-sensor recall floor was fixed at 80.87% per direction, five percentage points below the earlier straight-walking recall on this cohort.
+
+| Input | Counterclockwise, 778 windows | Clockwise, 828 windows |
+| --- | ---: | ---: |
+| Both sensors | 67.99% (529) | 83.33% (690) |
+| Accelerometer only | 61.70% (480) | 66.79% (553) |
+| Gyroscope only | 38.43% (299) | 60.27% (499) |
+
+The dual-sensor route reached the floor on clockwise trials. The most common miss in both directions was downstairs. These new trials test one activity variation within the existing evaluation cohort. [USC-HAD activity definitions](https://sipi.usc.edu/had/mi_ubicomp_sagaware12.pdf)
+
 ## Evidence and metric conventions
 
 Accuracy counts correctly classified windows divided by all evaluated windows. Macro-F1 weights each of the six activity classes equally. Where reported, USC-HAD 95% confidence intervals resample participants to account for the dependence among windows from the same person. The first-round standard deviations describe variation across training seeds.
